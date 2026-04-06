@@ -1,0 +1,84 @@
+@* @page "/student/bus"
+@layout StudentLayout
+
+<link href="css/student/bus.css" rel="stylesheet" />
+
+<h1>Bus Service</h1>
+
+<div class="box">Bus Route Info</div> *@
+
+
+@page "/student/busservice"
+@layout StudentLayout
+
+<div class="bus-page">
+
+    <h2 class="page-title">Bus Service</h2>
+
+    <div class="bus-grid">
+
+        <!-- LEFT : ROUTE INFO -->
+        <div class="card">
+            <h3 class="card-title">
+                🚍 Your Route
+            </h3>
+
+            <div class="map-box">
+                <img src="images/maproute.jpg" />
+            </div>
+
+            <select class="route-select" @bind="SelectedRoute">
+                @foreach (var route in Routes)
+                {
+                    <option value="@route">@route</option>
+                }
+            </select>
+
+            <div class="route-info">
+                <p><b>Route:</b> Route 3: Campus to Downtown</p>
+                <p><b>Next Stop:</b> Main Street</p>
+                <p><b>Arrival Time:</b> 7:43 AM</p>
+                <p><b>Bus ID:</b> B456</p>
+            </div>
+        </div>
+
+        <!-- RIGHT : LIVE TRACKING -->
+        <div class="card">
+            <h3 class="card-title">
+                📍 Live Tracking
+            </h3>
+
+            <div class="map-box">
+                <img src="images/maplive.jpg" />
+            </div>
+
+            <div class="progress-box">
+                <div class="circle">
+                    <span>90%</span>
+                </div>
+                <p class="on-time">On Time</p>
+                <p class="eta">Estimated Arrival: 7:48 AM</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- SERVICE ALERT -->
+    <div class="alert-card">
+        <b>Service Alerts:</b>
+        <p>Route 3 may experience minor delays due to traffic on Elm Street.</p>
+    </div>
+
+</div>
+
+@code {
+
+    string SelectedRoute = "Route 3: Campus to Downtown";
+
+    List<string> Routes = new()
+    {
+        "Route 1: North Campus",
+        "Route 2: South Campus",
+        "Route 3: Campus to Downtown"
+    };
+}

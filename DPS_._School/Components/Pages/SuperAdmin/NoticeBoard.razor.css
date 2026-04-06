@@ -1,0 +1,154 @@
+.notice-page {
+    padding: 24px;
+    font-family: "Segoe UI", sans-serif;
+    background: rgba(255,255,255,0.75);
+    backdrop-filter: blur(14px);
+    border-radius: 18px;
+}
+
+/* HEADER */
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+    .page-header h2 {
+        color: #1f3c88;
+        font-weight: 700;
+    }
+
+.header-actions {
+    display: flex;
+    gap: 10px;
+}
+
+    .header-actions select {
+        padding: 8px 12px;
+        border-radius: 10px;
+        border: 1px solid #d0d7ff;
+        background: #f4f7ff;
+    }
+
+/* BUTTONS */
+.primary-btn {
+    background: #1f3c88;
+    color: #fff;
+    padding: 9px 16px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+}
+
+.upload-btn {
+    margin-top: 10px;
+    background: #eef2ff;
+    color: #1f3c88;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+}
+
+.action-btn,
+.edit-btn {
+    background: #eef2ff;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* CONTENT BOX */
+.content-box {
+    background: #ffffff;
+    padding: 14px;
+    border-radius: 14px;
+    margin-bottom: 16px;
+}
+
+    .content-box input {
+        width: 100%;
+        padding: 10px;
+        border-radius: 10px;
+        border: 1px solid #d0d7ff;
+    }
+
+/* TABLE */
+.table-card {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 14px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    text-align: left;
+    color: #1f3c88;
+    padding-bottom: 10px;
+}
+
+td {
+    padding: 10px 0;
+}
+
+/* STATUS */
+.badge {
+    padding: 4px 10px;
+    border-radius: 12px;
+    color: #fff;
+    font-size: 12px;
+}
+
+.published {
+    background: #2d7ff9;
+}
+
+.draft {
+    background: #6c757d;
+}
+
+.archived {
+    background: #343a40;
+}
+
+/* DOCUMENTS */
+.documents {
+    margin-top: 24px;
+}
+
+.doc-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.doc-grid {
+    display: flex;
+    gap: 14px;
+    margin: 12px 0;
+}
+
+.doc-card {
+    width: 120px;
+    height: 80px;
+    background: #eef2ff;
+    border-radius: 10px;
+}
+
+.doc-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+    .doc-footer a {
+        color: #1f3c88;
+        font-weight: 600;
+        text-decoration: none;
+    }

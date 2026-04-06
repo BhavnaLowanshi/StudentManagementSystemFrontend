@@ -1,0 +1,103 @@
+@* @page "/SuperAdmin/feepayment"
+@layout SuperAdminLayout
+
+<h2>FeePayment Page</h2>
+<p>Ye FeePayment ka content hoga.</p> *@
+
+
+
+@page "/superadmin/feepayment"
+@layout SuperAdminLayout
+
+<h2 class="page-title">Fee Payment</h2>
+
+<div class="fee-page">
+
+  <!-- PAGE TITLE -->
+  <div class="page-header">
+    <h2>FEE PAYMENT MANAGEMENT</h2>
+  </div>
+
+  <!-- FILTERS -->
+  <div class="filters">
+    <select>
+      <option>Student Name</option>
+    </select>
+
+    <select>
+      <option>Class / Grade</option>
+    </select>
+
+    <select>
+      <option>Payment Status</option>
+    </select>
+
+    <input type="date" />
+  </div>
+
+  <!-- ACTION -->
+  <button class="primary-btn">+ COLLECT NEW FEE PAYMENT</button>
+
+  <!-- TABLE -->
+  <div class="table-card">
+    <table>
+      <thead>
+        <tr>
+          <th>Student Name</th>
+          <th>Fee Type</th>
+          <th>Due Date</th>
+          <th>Amount Due</th>
+          <th>Payment Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Admission No.</td>
+          <td>Paid</td>
+          <td>30</td>
+          <td>12300</td>
+          <td><span class="badge paid">29%</span></td>
+        </tr>
+
+        <tr>
+          <td>Class / Grade</td>
+          <td>Overdue</td>
+          <td>25nd</td>
+          <td>18500</td>
+          <td><span class="badge overdue">15%</span></td>
+        </tr>
+
+        <tr>
+          <td>Annual Tuition</td>
+          <td>Half</td>
+          <td>30</td>
+          <td>13300</td>
+          <td><span class="badge pending">28%</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ANALYTICS -->
+  <div class="analytics">
+    <div class="chart">
+      <div class="circle">
+        <span>85%</span>
+      </div>
+      <p>Total Collection Rate</p>
+    </div>
+
+    <div class="summary">
+      <p>● Paid</p>
+      <p>● Total Collected: ₹XXXXX</p>
+      <p>● Total Pending: ₹YYYYY</p>
+
+      <div class="actions">
+        <button class="secondary-btn">View Details</button>
+        <button class="secondary-btn">Generate Receipt</button>
+        <button class="primary-btn">SCAN PAYMENT SLIP</button>
+      </div>
+    </div>
+  </div>
+
+</div>

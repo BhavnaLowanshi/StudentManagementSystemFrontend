@@ -1,0 +1,134 @@
+/*h1 {
+    color: #92400e;
+}
+*/
+
+
+body {
+    font-family: "Segoe UI", sans-serif;
+    background: linear-gradient(135deg, #8bbcff, #dbeafe);
+    padding: 40px;
+}
+
+.promotion-wrapper {
+    max-width: 900px;
+    margin: auto;
+}
+
+.promotion-card {
+    background: #f8fbff;
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 25px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+}
+
+h2 {
+    font-size: 16px;
+    margin-bottom: 20px;
+    color: #1e3a8a;
+}
+
+.promotion-content {
+    display: flex;
+    gap: 20px;
+}
+
+.promotion-form {
+    flex: 1;
+}
+
+    .promotion-form select,
+    .promotion-form input {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 12px;
+        border-radius: 8px;
+        border: 1px solid #c7d2fe;
+        outline: none;
+    }
+
+.btn-primary {
+    background: #3b82f6;
+    color: #fff;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    width: 100%;
+}
+
+.eligibility-box {
+    width: 260px;
+    border: 2px solid #3b82f6;
+    border-radius: 12px;
+    padding: 15px;
+    background: #eef4ff;
+}
+
+    .eligibility-box h4 {
+        margin-bottom: 10px;
+        color: #1e40af;
+    }
+
+    .eligibility-box ul {
+        padding-left: 18px;
+        margin-bottom: 15px;
+    }
+
+.btn-scan {
+    width: 100%;
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+    font-size: 14px;
+}
+
+thead {
+    background: #e0ecff;
+}
+
+tbody tr {
+    border-bottom: 1px solid #dbeafe;
+}
+
+.badge {
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    color: #fff;
+}
+
+.approved {
+    background: #22c55e;
+}
+
+.pending {
+    background: #f59e0b;
+}
+
+.rejected {
+    background: #ef4444;
+}
+
+.notice {
+    margin-top: 15px;
+    background: #eaf2ff;
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 13px;
+}

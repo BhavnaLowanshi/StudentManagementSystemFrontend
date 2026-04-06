@@ -1,0 +1,122 @@
+.dashboard-container {
+    padding: 25px;
+    font-family: "Segoe UI", sans-serif;
+}
+
+.welcome-text {
+    font-size: 22px;
+    color: #1e3a8a;
+    margin-bottom: 15px;
+}
+
+.filters {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+    .filters select {
+        padding: 8px 12px;
+        border-radius: 8px;
+        border: 1px solid #c7d2fe;
+    }
+
+.sort-text {
+    color: #475569;
+    align-self: center;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.card {
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(12px);
+    border-radius: 16px;
+    padding: 18px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+}
+
+    .card h4 {
+        margin-bottom: 12px;
+        color: #1e40af;
+    }
+
+.class-list li {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.action-btn {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    border: none;
+    background: #2563eb;
+    color: white;
+    cursor: pointer;
+}
+
+    .action-btn.secondary {
+        background: #1e3a8a;
+    }
+
+.center {
+    text-align: center;
+}
+
+.circle {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 10px solid #3b82f6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: auto;
+    font-size: 22px;
+    font-weight: bold;
+    color: #1e40af;
+}
+
+.notes {
+    margin-top: 15px;
+    font-size: 13px;
+}
+
+    .notes li {
+        margin-bottom: 6px;
+    }
+
+.full {
+    margin-top: 25px;
+}
+
+.activity {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid #e5e7eb;
+    font-size: 14px;
+}
+
+
+.back-btn {
+    background: #1e40af;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    margin-bottom: 16px;
+}
+
+    .back-btn:hover {
+        background: #1e3a8a;
+    }

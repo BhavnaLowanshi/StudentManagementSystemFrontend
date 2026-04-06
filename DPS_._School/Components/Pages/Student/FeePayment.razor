@@ -1,0 +1,147 @@
+@page "/student/feepayment"
+@layout StudentLayout
+
+<div class="fee-page">
+
+    <h2 class="page-title">Fee Payment</h2>
+
+    <div class="fee-grid">
+
+        <!-- OUTSTANDING FEES -->
+        <div class="card">
+            <h3 class="card-title">Outstanding Fees</h3>
+
+            <div class="fee-list">
+                @foreach (var fee in Fees)
+                {
+                    <div class="fee-row">
+                        <span>@fee.Name</span>
+                        <span>$@fee.Amount</span>
+                    </div>
+                }
+            </div>
+
+            <div class="total-box">
+                TOTAL DUE: <b>$@TotalAmount</b>
+            </div>
+        </div>
+
+        <!-- PAYMENT METHOD -->
+        <div class="card">
+            <h3 class="card-title">Payment Method</h3>
+
+            <label class="radio">
+                <input type="radio" name="pay" checked />
+                Credit / Debit Card
+            </label>
+
+            <label class="radio">
+                <input type="radio" name="pay" />
+                PayPal
+            </label>
+
+            <input class="input" placeholder="Card Number" />
+            <input class="input" placeholder="Expiry Date" />
+
+            <button class="scan-btn" @onclick="OpenScanPopup">
+                📷 Scan Code Scanner
+            </button>
+        </div>
+
+    </div>
+
+    <!-- PAYMENT HISTORY -->
+    <div class="card history-card">
+        <h3 class="card-title">Payment History</h3>
+
+        <table class="history-table">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Description</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var p in History)
+                {
+                    <tr>
+                        <td>@p.Date</td>
+                        <td>@p.Desc</td>
+                        <td>$@p.Amount</td>
+                        <td class="paid">Paid</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <button class="confirm-btn" @onclick="ConfirmPayment">
+        CONFIRM PAYMENT
+    </button>
+
+</div>
+
+@if (ShowPopup)
+{
+    <div class="popup-bg">
+        <div class="popup">
+            <h3>Scan Payment Code</h3>
+            <p>Place QR code inside the frame</p>
+
+            <div class="scanner-box">📷</div>
+
+            <button class="close" @onclick="ClosePopup">Close</button>
+        </div>
+    </div>
+}
+
+@code {
+
+    bool ShowPopup = false;
+
+    List<FeeModel> Fees = new()
+    {
+        new FeeModel("Tuition Fee", 5000),
+        new FeeModel("Library Fine", 15.50m),
+        new FeeModel("Dormitory Rent", 800)
+    };
+
+    List<PaymentModel> History = new()
+    {
+        new PaymentModel("2023-08-15","Fall Tuition",2500),
+        new PaymentModel("2023-01-10","Spring Tuition",2500)
+    };
+
+    decimal TotalAmount => Fees.Sum(x => x.Amount);
+
+    void OpenScanPopup() => ShowPopup = true;
+    void ClosePopup() => ShowPopup = false;
+
+    void ConfirmPayment()
+    {
+        ShowPopup = true;
+    }
+
+    class FeeModel
+    {
+        public string Name { get; set; }
+        public decimal Amount { get; set; }
+        public FeeModel(string n, decimal a)
+        {
+            Name = n; Amount = a;
+        }
+    }
+
+    class PaymentModel
+    {
+        public string Date { get; set; }
+        public string Desc { get; set; }
+        public decimal Amount { get; set; }
+        public PaymentModel(string d, string ds, decimal a)
+        {
+            Date = d; Desc = ds; Amount = a;
+        }
+    }
+}

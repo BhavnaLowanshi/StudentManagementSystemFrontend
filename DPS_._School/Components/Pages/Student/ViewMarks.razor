@@ -1,0 +1,137 @@
+@* @page "/student/viewmarks"
+@layout StudentLayout
+
+<link href="css/student/subjects.css" rel="stylesheet" />
+
+<h1>Subjects</h1>
+
+<div class="box">All Subjects List</div> *@
+
+
+@page "/student/viewmarks"
+@layout StudentLayout
+
+<link href="css/viewmarks.css" rel="stylesheet" />
+
+<div class="marks-container">
+
+    <h2 class="page-title">My Marks</h2>
+
+    <!-- SUBJECT DROPDOWN -->
+    <select class="subject-select">
+        <option>Calculus I</option>
+        <option>Physics</option>
+        <option>Computer Science</option>
+    </select>
+
+    <!-- CURRENT SEMESTER -->
+    <div class="card">
+        <h3 class="section-title">Current Semester Grades</h3>
+
+        <table class="marks-table">
+            <thead>
+                <tr>
+                    <th>Assignment</th>
+                    <th>Type</th>
+                    <th>Status</th>
+                    <th>Marks Obtained</th>
+                    <th>Weightage</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Quiz 1</td>
+                    <td>2</td>
+                    <td><span class="badge present">Present</span></td>
+                    <td><span class="badge blue">Pass</span></td>
+                    <td><span class="badge gray">5%</span></td>
+                </tr>
+
+                <tr>
+                    <td>Midterm Exam</td>
+                    <td>1</td>
+                    <td><span class="badge present">Present</span></td>
+                    <td><span class="badge red">Absent</span></td>
+                    <td><span class="badge gray">20%</span></td>
+                </tr>
+
+                <tr>
+                    <td>Homework 3</td>
+                    <td>1</td>
+                    <td><span class="badge present">Present</span></td>
+                    <td><span class="badge blue">Pass</span></td>
+                    <td><span class="badge gray">10%</span></td>
+                </tr>
+
+                <tr>
+                    <td>Final Exam</td>
+                    <td>50</td>
+                    <td><span class="badge present">Present</span></td>
+                    <td><span class="badge blue">Pass</span></td>
+                    <td><span class="badge gray">50%</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- GRADE HISTORY -->
+    <div class="card">
+        <h3 class="section-title">Grade History</h3>
+
+        <div class="total-grade">
+            <span class="grade">B+</span>
+            <span class="percentage">82%</span>
+        </div>
+
+        <table class="history-table">
+            <thead>
+                <tr>
+                    <th>Semester</th>
+                    <th>Status</th>
+                    <th>GPA</th>
+                    <th>Overall</th>
+                    <th>Percentage</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Fall 2023</td>
+                    <td>Completed</td>
+                    <td>3.56</td>
+                    <td>Good</td>
+                    <td>82%</td>
+                </tr>
+                <tr>
+                    <td>Spring 2023</td>
+                    <td>Completed</td>
+                    <td>2.66</td>
+                    <td>Average</td>
+                    <td>78%</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <button class="details-btn" @onclick="ShowPopup">
+            View Details
+        </button>
+    </div>
+</div>
+
+<!-- POPUP -->
+@if (showPopup)
+{
+    <div class="popup-overlay" @onclick="ClosePopup">
+        <div class="popup" @onclick:stopPropagation>
+            <h3>Grade Details</h3>
+            <p>Your overall performance is <b>Good</b>.</p>
+            <button class="ok-btn" @onclick="ClosePopup">OK</button>
+        </div>
+    </div>
+}
+
+@code {
+    bool showPopup = false;
+
+    void ShowPopup() => showPopup = true;
+    void ClosePopup() => showPopup = false;
+}

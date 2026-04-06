@@ -1,0 +1,101 @@
+/*.box {
+    background: #fef2f2;
+    padding: 20px;
+    border-radius: 10px;
+}
+*/
+
+.bus-page {
+    padding: 20px;
+}
+
+.page-title {
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: #1e3a8a;
+}
+
+.bus-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.card {
+    background: #f8fbff;
+    border-radius: 14px;
+    padding: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+.card-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #1e40af;
+}
+
+.map-box {
+    height: 160px;
+    background: #e5efff;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 12px;
+}
+
+    .map-box img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+.route-select {
+    width: 100%;
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid #c7d2fe;
+    margin-bottom: 12px;
+}
+
+.route-info p {
+    margin: 4px 0;
+    font-size: 13px;
+}
+
+.progress-box {
+    text-align: center;
+}
+
+.circle {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    border: 8px solid #3b82f6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: auto;
+    font-weight: bold;
+    font-size: 18px;
+    color: #1e40af;
+}
+
+.on-time {
+    margin-top: 6px;
+    color: #2563eb;
+    font-weight: 600;
+}
+
+.eta {
+    font-size: 13px;
+    color: #475569;
+}
+
+.alert-card {
+    margin-top: 20px;
+    background: #eef4ff;
+    padding: 12px;
+    border-radius: 12px;
+    color: #1e3a8a;
+}

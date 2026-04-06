@@ -1,0 +1,205 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+body {
+    height: 100vh;
+    background: linear-gradient(135deg, #9ec5f7, #6fa7ea);
+}
+
+/* Layout */
+.app {
+    display: flex;
+    height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 240px;
+    background: linear-gradient(180deg, #1d3a74, #2e5fae);
+    color: white;
+    padding: 20px;
+    border-radius: 20px 0 0 20px;
+}
+
+.logo {
+    margin-bottom: 30px;
+}
+
+.menu {
+    list-style: none;
+}
+
+    .menu li {
+        padding: 12px 15px;
+        border-radius: 8px;
+        margin-bottom: 10px;
+        cursor: pointer;
+    }
+
+        .menu li.active,
+        .menu li:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+/* Content */
+.content {
+    flex: 1;
+    padding: 25px;
+}
+
+/* Topbar */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+    .topbar input {
+        width: 300px;
+        padding: 10px 15px;
+        border-radius: 10px;
+        border: none;
+    }
+
+.icons span {
+    font-size: 20px;
+    margin-left: 15px;
+}
+
+/* Card */
+.card {
+    background: #f6f9ff;
+    border-radius: 20px;
+    padding: 25px;
+}
+
+h1 {
+    color: #1d3a74;
+    margin-bottom: 20px;
+}
+
+h2 {
+    margin: 20px 0 10px;
+    color: #1d3a74;
+}
+
+/* Form */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+    .form-grid .full {
+        grid-column: span 3;
+    }
+
+label {
+    font-size: 14px;
+    color: #555;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 9px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+textarea {
+    min-height: 90px;
+    resize: none;
+}
+
+/* Buttons */
+.buttons {
+    display: flex;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.space-between {
+    justify-content: space-between;
+}
+
+.primary {
+    background: #2f6de1;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.secondary {
+    background: #eaf1ff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* Table */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+thead {
+    background: #e9f0fb;
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+}
+
+tbody tr {
+    border-bottom: 1px solid #ddd;
+}
+
+/* Pills */
+.pill {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    color: white;
+}
+
+.draft {
+    background: #6d8ed6;
+}
+
+.scheduled {
+    background: #2f6de1;
+}
+
+.published {
+    background: #35b46c;
+}
+
+.absent {
+    background: #e35b5b;
+}
+
+.danger {
+    background: #ff6b6b;
+}
+
+/* Mini Section */
+.mini {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+/* HR */
+hr {
+    margin: 20px 0;
+    border: none;
+    border-top: 1px solid #ddd;
+}

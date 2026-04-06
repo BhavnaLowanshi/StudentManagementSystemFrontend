@@ -1,0 +1,179 @@
+/*h1 {
+    color: #166534;
+}
+*/
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #9cc4f5, #6aa6e8);
+    height: 100vh;
+}
+
+/* Layout */
+.app {
+    display: flex;
+    height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 240px;
+    background: linear-gradient(180deg, #1f3b77, #2d5aa7);
+    color: white;
+    padding: 20px;
+    border-radius: 20px 0 0 20px;
+}
+
+.logo {
+    margin-bottom: 30px;
+}
+
+.menu {
+    list-style: none;
+}
+
+    .menu li {
+        padding: 12px 15px;
+        border-radius: 8px;
+        margin-bottom: 10px;
+        cursor: pointer;
+    }
+
+        .menu li.active,
+        .menu li:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+/* Content */
+.content {
+    flex: 1;
+    padding: 25px;
+}
+
+/* Topbar */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+    .topbar input {
+        width: 300px;
+        padding: 10px 15px;
+        border-radius: 10px;
+        border: none;
+    }
+
+.icons span {
+    margin-left: 15px;
+    font-size: 20px;
+}
+
+/* Card */
+.card {
+    background: #f5f8fd;
+    border-radius: 20px;
+    padding: 25px;
+}
+
+    .card h1 {
+        margin-bottom: 20px;
+        color: #1f3b77;
+    }
+
+/* Filters */
+.filters {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+    .filters select {
+        padding: 8px 12px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+    }
+
+.sort {
+    margin-left: auto;
+    color: #555;
+}
+
+/* Table */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+
+thead {
+    background: #e9f0fb;
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+}
+
+tbody tr {
+    border-bottom: 1px solid #ddd;
+}
+
+/* Status Badges */
+.badge {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 14px;
+    color: white;
+}
+
+.present {
+    background: #2e6de6;
+}
+
+.absent {
+    background: #e65757;
+}
+
+/* Summary */
+.summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.stats p {
+    margin-bottom: 6px;
+}
+
+.dot.blue {
+    color: #2e6de6;
+}
+
+.dot.red {
+    color: #e65757;
+}
+
+/* Progress Circle */
+.progress {
+    text-align: center;
+}
+
+.circle {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    border: 8px solid #2e6de6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 20px;
+    margin: auto;
+}

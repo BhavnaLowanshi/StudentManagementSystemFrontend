@@ -1,0 +1,142 @@
+﻿@page "/signup"
+@using System.ComponentModel.DataAnnotations
+@layout AuthLayout
+@rendermode RenderMode.InteractiveServer
+
+@inject HttpClient Http
+@inject NavigationManager NavigationManager
+
+<div class="auth-wrapper">
+    <div class="auth-container split-layout">
+
+        <!-- LEFT IMAGE -->
+        <div class="auth-image">
+            <img src="/images/loginimage.jpg" alt="Signup Image" />
+        </div>
+
+        <!-- RIGHT SIGNUP CARD -->
+        <div class="auth-card">
+            <h2>Sign Up</h2>
+
+            <!-- FIX: Added FormName parameter -->
+            <EditForm Model="model" FormName="signupForm" OnValidSubmit="Register">
+                <DataAnnotationsValidator />
+                <ValidationSummary />
+
+                <!-- ROLE -->
+                <select @bind="model.Role">
+                    <option value="">Select Role</option>
+                    <option>Super Admin</option>
+                    <option>Teacher</option>
+                    <option>Student</option>
+                </select>
+                <ValidationMessage For="@(() => model.Role)" />
+
+                <!-- FULL NAME -->
+                <InputText class="form-control"
+                           @bind-Value="model.FullName"
+                           placeholder="Full Name" />
+                <ValidationMessage For="@(() => model.FullName)" />
+
+                <!-- EMAIL -->
+                <InputText class="form-control"
+                           @bind-Value="model.Email"
+                           placeholder="Email" />
+                <ValidationMessage For="@(() => model.Email)" />
+
+                <!-- PASSWORD -->
+                <div class="password-wrapper">
+                    <InputText class="form-control"
+                               type="@PasswordInputType"
+                               @bind-Value="model.Password"
+                               placeholder="Password" />
+
+                    <span class="eye-icon" @onclick="TogglePassword">
+                        <i class="fa @(ShowPassword ? "fa-eye-slash" : "fa-eye")"></i>
+                    </span>
+                </div>
+                <ValidationMessage For="@(() => model.Password)" />
+
+                <!-- CONFIRM PASSWORD -->
+                <div class="password-wrapper">
+                    <InputText class="form-control"
+                               type="@ConfirmPasswordInputType"
+                               @bind-Value="ConfirmPassword"
+                               placeholder="Confirm Password" />
+
+                    <span class="eye-icon" @onclick="ToggleConfirmPassword">
+                        <i class="fa @(ShowConfirmPassword ? "fa-eye-slash" : "fa-eye")"></i>
+                    </span>
+                </div>
+
+                @if (!string.IsNullOrEmpty(PasswordError))
+                {
+                    <div class="validation-message">@PasswordError</div>
+                }
+
+                <button class="btn-primary" type="submit">
+                    Register
+                </button>
+            </EditForm>
+
+            <div class="auth-footer">
+                Already have an account?
+                <a href="/login">Log In</a>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+@code {
+    // MODEL
+    UserModel model = new();
+    string? ConfirmPassword;
+    string? PasswordError;
+
+    // PASSWORD TOGGLE
+    bool ShowPassword = false;
+    bool ShowConfirmPassword = false;
+
+    string PasswordInputType => ShowPassword ? "text" : "password";
+    string ConfirmPasswordInputType => ShowConfirmPassword ? "text" : "password";
+
+    void TogglePassword() => ShowPassword = !ShowPassword;
+    void ToggleConfirmPassword() => ShowConfirmPassword = !ShowConfirmPassword;
+
+    // REGISTER
+    async Task Register()
+    {
+        PasswordError = string.Empty;
+
+        if (model.Password != ConfirmPassword)
+        {
+            PasswordError = "Password and Confirm Password do not match";
+            return;
+        }
+
+        var response = await Http.PostAsJsonAsync("api/auth/signup", model);
+
+        if (response.IsSuccessStatusCode)
+        {
+            // FIX: Corrected navigation path
+            NavigationManager.NavigateTo("/login", true);
+        }
+    }
+
+    // DTO
+    public class UserModel
+    {
+        [Required]
+        public string? Role { get; set; }
+
+        [Required(ErrorMessage = "Full Name is required")]
+        public string? FullName { get; set; }
+
+        [Required, EmailAddress(ErrorMessage = "Enter valid email")]
+        public string? Email { get; set; }
+
+        [Required, MinLength(6, ErrorMessage = "Password must be at least 6 characters")]
+        public string? Password { get; set; }
+    }
+}

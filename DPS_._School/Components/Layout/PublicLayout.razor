@@ -1,0 +1,119 @@
+@inherits LayoutComponentBase
+<style>
+    .nav-links .nav-item {
+        color: white !important;
+        opacity: 1 !important;
+        text-decoration: none;
+        position: relative;
+    }
+
+        .nav-links .nav-item.active {
+            color: white !important; /* force same color */
+            opacity: 1 !important; /* remove fade */
+        }
+
+            .nav-links .nav-item.active::after {
+                content: "";
+                position: absolute;
+                left: 0;
+                bottom: 0;
+                width: 100%;
+                height: 2px;
+                background-color: white;
+            }
+
+</style>
+<link href="css/home.css" rel="stylesheet" />
+
+<header class="">
+    <div class="nav-container">
+        <div class="brand">
+            <img src="images/slogo.jpg" alt="DPS Logo" />
+            <span>Delhi Public School Indore</span>
+        </div>
+        <div class="nav-blank"></div>
+
+        <nav class="nav-links">
+            <NavLink href="/" Match="NavLinkMatch.All" class="nav-item">
+                Home
+            </NavLink>
+
+            <NavLink href="/about" class="nav-item">
+                About
+            </NavLink>
+
+            <NavLink href="/academics" class="nav-item">
+                Academics
+            </NavLink>
+
+            <NavLink href="/admission" class="nav-item">
+                Admissions
+            </NavLink>
+
+            <NavLink href="/contact" class="nav-item">
+                Contact
+            </NavLink>
+
+            <a class="login-btn" href="/login">Login</a>
+        </nav>
+
+    </div>
+</header>
+
+<main>
+    @Body
+</main>
+
+
+<footer class="footer">
+    <div class="footer-container">
+
+        <!-- Left Section -->
+        <div class="footer-section">
+            <h3 class="footer-title">
+                <span class="cap-icon">??</span> BrightStart Academy
+            </h3>
+            <p class="footer-text">
+                Nurturing young minds for a brighter future through quality
+                education and holistic development.
+            </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-section">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="#">About Us</a></li>
+                <li><a href="#">Academics</a></li>
+                <li><a href="#">Admissions</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </div>
+
+        <!-- Contact -->
+        <div class="footer-section">
+            <h4>Contact</h4>
+            <p>123 Education Street</p>
+            <p>Learning City, LC 12345</p>
+            <p>Phone: (555) 123-4567</p>
+            <p>Email: info@brightstart.edu</p>
+        </div>
+
+        <!-- School Hours -->
+        <div class="footer-section">
+            <h4>School Hours</h4>
+            <p>Monday – Friday</p>
+            <p>8:00 AM – 3:00 PM</p>
+            <br />
+            <p><strong>Office Hours:</strong></p>
+            <p>7:30 AM – 4:30 PM</p>
+        </div>
+
+    </div>
+</footer>
+
+
+<footer class="footer">
+    <p>© 2026 Delhi Public School Indore. All rights reserved.</p>
+</footer>
+

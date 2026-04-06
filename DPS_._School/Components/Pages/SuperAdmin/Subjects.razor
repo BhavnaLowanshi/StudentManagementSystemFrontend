@@ -1,0 +1,142 @@
+@* @page "/SuperAdmin/subjects"
+@layout SuperAdminLayout
+
+<h2>Subject Page</h2>
+<p>Ye Subject ka content hoga.</p> *@
+
+
+@page "/superadmin/subjects"
+@layout SuperAdminLayout
+
+<h2 class="page-title">Subjects</h2>
+
+<div class="card">
+    <div class="header">
+        <button class="add-btn" @onclick="OpenAddModal">+ Add Subject</button>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Subject Name</th>
+                <th>Class</th>
+                <th>Teacher</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var subject in SubjectList)
+            {
+                <tr>
+                    <td>@subject.Name</td>
+                    <td>@subject.Class</td>
+                    <td>@subject.Teacher</td>
+                    <td>
+                        <button class="edit" @onclick="() => OpenEditModal(subject)">Edit</button>
+                        <button class="delete" @onclick="() => DeleteSubject(subject)">Delete</button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@if (ShowModal)
+{
+    <div class="modal-backdrop">
+        <div class="modal">
+            <h3>@(IsEdit ? "Edit Subject" : "Add Subject")</h3>
+
+            <input placeholder="Subject Name" @bind="CurrentSubject.Name" />
+            <input placeholder="Class" @bind="CurrentSubject.Class" />
+            <input placeholder="Teacher" @bind="CurrentSubject.Teacher" />
+
+            <div class="modal-actions">
+                <button class="add-btn" @onclick="SaveSubject">Save</button>
+                <button class="delete" @onclick="CloseModal">Cancel</button>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+
+    List<SubjectModel> SubjectList = new()
+    {
+        new SubjectModel { Name = "Mathematics", Class = "10 A", Teacher = "Mr. Sharma" },
+        new SubjectModel { Name = "Science", Class = "9 B", Teacher = "Mrs. Verma" }
+    };
+
+    SubjectModel CurrentSubject = new();
+    SubjectModel? EditingSubject = null;
+
+    bool ShowModal = false;
+    bool IsEdit = false;
+
+    void OpenAddModal()
+    {
+        CurrentSubject = new SubjectModel();
+        EditingSubject = null;
+        IsEdit = false;
+        ShowModal = true;
+
+        StateHasChanged(); // 👈 REQUIRED for Hybrid
+    }
+
+    void OpenEditModal(SubjectModel subject)
+    {
+        EditingSubject = subject;
+
+        CurrentSubject = new SubjectModel
+        {
+            Name = subject.Name,
+            Class = subject.Class,
+            Teacher = subject.Teacher
+        };
+
+        IsEdit = true;
+        ShowModal = true;
+
+        StateHasChanged(); // 👈 REQUIRED
+    }
+
+    void SaveSubject()
+    {
+        if (IsEdit && EditingSubject != null)
+        {
+            EditingSubject.Name = CurrentSubject.Name;
+            EditingSubject.Class = CurrentSubject.Class;
+            EditingSubject.Teacher = CurrentSubject.Teacher;
+        }
+        else
+        {
+            SubjectList.Add(new SubjectModel
+            {
+                Name = CurrentSubject.Name,
+                Class = CurrentSubject.Class,
+                Teacher = CurrentSubject.Teacher
+            });
+        }
+
+        CloseModal();
+    }
+
+    void DeleteSubject(SubjectModel subject)
+    {
+        SubjectList.Remove(subject);
+        StateHasChanged();
+    }
+
+    void CloseModal()
+    {
+        ShowModal = false;
+        StateHasChanged();
+    }
+
+    class SubjectModel
+    {
+        public string Name { get; set; } = "";
+        public string Class { get; set; } = "";
+        public string Teacher { get; set; } = "";
+    }
+}

@@ -1,0 +1,129 @@
+@* @page "/student/settings"
+@layout StudentLayout
+
+<link href="css/student/settings.css" rel="stylesheet" />
+
+<h1>Settings</h1>
+
+<div class="box">Profile Settings</div> *@
+
+
+@page "/student/settings"
+@layout StudentLayout
+
+<div class="settings-page">
+
+    <h2 class="page-title">Settings</h2>
+
+    <!-- PROFILE SETTINGS -->
+    <div class="card">
+        <h3 class="section-title">Profile Settings</h3>
+
+        <div class="profile-grid">
+            <input class="input" placeholder="Full Name" @bind="Profile.FullName" />
+            <input class="input" placeholder="Email Address" @bind="Profile.Email" />
+            <button class="edit-btn" @onclick="EditProfile">Edit Profile</button>
+        </div>
+
+        <input class="input full" placeholder="Email Address" @bind="Profile.Email" />
+        <input class="input full" placeholder="Password" type="password" @bind="Profile.Password" />
+    </div>
+
+    <!-- NOTIFICATIONS -->
+    <div class="card">
+        <h3 class="section-title">Notification Preferences</h3>
+
+        <div class="toggle-row">
+            <span>Email Notifications</span>
+            <label class="switch">
+                <input type="checkbox" @bind="Notifications.Email" />
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <div class="toggle-row">
+            <span>Push Notifications</span>
+            <label class="switch">
+                <input type="checkbox" @bind="Notifications.Push" />
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <div class="toggle-row">
+            <span>Notification Frequency</span>
+            <label class="switch">
+                <input type="checkbox" @bind="Notifications.Frequency" />
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <button class="scanner-btn" @onclick="OpenScanner">
+            📷 CONNECT SCANNER
+        </button>
+    </div>
+
+    <!-- THEME -->
+    <div class="card">
+        <h3 class="section-title">Scanner Integration</h3>
+
+        <div class="theme-row">
+            <div class="theme blue" @onclick="@(() => SetTheme("Blue"))"></div>
+            <div class="theme dark" @onclick="@(() => SetTheme("Dark"))"></div>
+            <div class="theme light" @onclick="@(() => SetTheme("Light"))"></div>
+        </div>
+    </div>
+
+    <button class="save-btn" @onclick="SaveSettings">
+        SAVE CHANGES
+    </button>
+
+</div>
+
+<!-- SCANNER POPUP -->
+@if (ShowScanner)
+{
+    <div class="popup-bg">
+        <div class="popup">
+            <h3>Connect Scanner</h3>
+            <p>Scanning device ready to connect</p>
+
+            <div class="scanner-box">📷</div>
+
+            <button class="close-btn" @onclick="CloseScanner">Close</button>
+        </div>
+    </div>
+}
+
+@code {
+
+    bool ShowScanner = false;
+
+    ProfileModel Profile = new();
+    NotificationModel Notifications = new();
+
+    void OpenScanner() => ShowScanner = true;
+    void CloseScanner() => ShowScanner = false;
+
+    void EditProfile() { }
+
+    void SaveSettings() { }
+
+    void SetTheme(string theme)
+    {
+        // theme logic later
+    }
+
+    class ProfileModel
+    {
+        public string FullName { get; set; } = "Full Name";
+        public string Email { get; set; } = "email@example.com";
+        public string Password { get; set; } = "";
+    }
+
+    class NotificationModel
+    {
+        public bool Email { get; set; } = true;
+        public bool Push { get; set; } = true;
+        public bool Frequency { get; set; } = false;
+    }
+}

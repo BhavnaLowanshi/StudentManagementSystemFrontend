@@ -1,0 +1,138 @@
+/*.box {
+    background: #eef2ff;
+    padding: 20px;
+    border-radius: 10px;
+}
+*/
+
+
+body {
+    background: linear-gradient(135deg, #8bb8ff, #dbeafe);
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.marks-container {
+    max-width: 900px;
+    margin: 30px auto;
+}
+
+.page-title {
+    font-size: 24px;
+    color: #1e3a8a;
+    margin-bottom: 10px;
+}
+
+.subject-select {
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: 1px solid #93c5fd;
+    margin-bottom: 20px;
+}
+
+.card {
+    background: #f8fbff;
+    padding: 20px;
+    border-radius: 16px;
+    margin-bottom: 25px;
+    box-shadow: 0 10px 30px rgba(30, 64, 175, 0.25);
+}
+
+.section-title {
+    margin-bottom: 15px;
+    color: #1d4ed8;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    background: #e0edff;
+    padding: 10px;
+    text-align: left;
+    font-size: 14px;
+}
+
+td {
+    padding: 10px;
+    border-bottom: 1px solid #e5edff;
+}
+
+.badge {
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    color: white;
+}
+
+.present {
+    background: #3b82f6;
+}
+
+.blue {
+    background: #2563eb;
+}
+
+.gray {
+    background: #94a3b8;
+}
+
+.red {
+    background: #ef4444;
+}
+
+.total-grade {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.grade {
+    background: #2563eb;
+    color: white;
+    padding: 6px 14px;
+    border-radius: 10px;
+}
+
+.percentage {
+    color: #1e40af;
+    font-weight: bold;
+}
+
+.details-btn {
+    margin-top: 15px;
+    background: linear-gradient(135deg, #2563eb, #3b82f6);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+/* POPUP */
+.popup-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.popup {
+    background: white;
+    padding: 22px;
+    border-radius: 16px;
+    width: 280px;
+    text-align: center;
+}
+
+.ok-btn {
+    margin-top: 15px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 8px;
+}

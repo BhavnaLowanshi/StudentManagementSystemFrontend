@@ -1,0 +1,240 @@
+@page "/teacher/settings"
+@layout TeacherLayout
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Settings | Teacher Hub</title>
+    <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+
+<div class="app">
+
+    @* <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2 class="logo">TEACHER HUB</h2>
+        <ul class="menu">
+            <li>Dashboard</li>
+            <li>My Timetable</li>
+            <li>Courses</li>
+            <li>Tasks</li>
+            <li class="active">Settings</li>
+        </ul>
+    </aside> *@
+
+    <!-- Main -->
+    <main class="content">
+
+        <!-- Topbar -->
+        <div class="topbar">
+            <input type="text" placeholder="Search">
+            <div class="icons">
+                <span>🔔</span>
+                <span>👤</span>
+            </div>
+        </div>
+
+        <!-- Settings Card -->
+        <div class="card">
+
+            <h1>SETTINGS</h1>
+
+            <!-- Profile -->
+            <h3>PROFILE SETTINGS</h3>
+            <div class="profile-grid">
+                <select>
+                    <option>Full Name</option>
+                </select>
+
+                <input type="email" placeholder="Email Aninygee">
+                <button class="primary">Edit Profile</button>
+
+                <input type="email" placeholder="Email Address">
+                <input type="password" placeholder="Password">
+            </div>
+
+            <!-- Notifications -->
+            <h3>NOTIFICATION PREFERENCES</h3>
+
+            <div class="notify-grid">
+                <div class="notify-item">
+                    <span>Email Notifications</span>
+                    <label class="switch">
+                        <input type="checkbox" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="notify-item">
+                    <span>Email Notifications</span>
+                    <label class="switch">
+                        <input type="checkbox">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="notify-item">
+                    <span>Push Notifications</span>
+                    <label class="switch">
+                        <input type="checkbox" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="notify-item">
+                    <span>Notification Frequency</span>
+                    <label class="switch">
+                        <input type="checkbox" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <p class="hint">
+                Connect to a scanner for quick document uploads
+            </p>
+
+            <button class="secondary scanner-btn">📷 CONNECT SCANNER</button>
+
+            <!-- Theme -->
+            <h3>SCANNER INTEGRATION</h3>
+            <div class="themes">
+                <span class="theme blue"></span>
+                <span class="theme dark"></span>
+                <span class="theme light"></span>
+            </div>
+
+            <div class="save-wrap">
+                <button class="primary save">SAVE CHANGES</button>
+            </div>
+
+        </div>
+
+    </main>
+</div>
+
+<script src="settings.js"></script>
+</body>
+</html>
+
+
+@* <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Settings | Teacher Hub</title>
+    <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+
+    <div class="app">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <h2 class="logo">TEACHER HUB</h2>
+            <ul class="menu">
+                <li>Dashboard</li>
+                <li>My Timetable</li>
+                <li>Courses</li>
+                <li>Tasks</li>
+                <li class="active">Settings</li>
+            </ul>
+        </aside>
+
+        <!-- Main -->
+        <main class="content">
+
+            <!-- Topbar -->
+            <div class="topbar">
+                <input type="text" placeholder="Search">
+                <div class="icons">
+                    <span>🔔</span>
+                    <span>👤</span>
+                </div>
+            </div>
+
+            <!-- Settings Card -->
+            <div class="card">
+
+                <h1>SETTINGS</h1>
+
+                <!-- Profile -->
+                <h3>PROFILE SETTINGS</h3>
+                <div class="profile-grid">
+                    <select>
+                        <option>Full Name</option>
+                    </select>
+
+                    <input type="email" placeholder="Email Aninygee">
+                    <button class="primary">Edit Profile</button>
+
+                    <input type="email" placeholder="Email Address">
+                    <input type="password" placeholder="Password">
+                </div>
+
+                <!-- Notifications -->
+                <h3>NOTIFICATION PREFERENCES</h3>
+
+                <div class="notify-grid">
+                    <div class="notify-item">
+                        <span>Email Notifications</span>
+                        <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="notify-item">
+                        <span>Email Notifications</span>
+                        <label class="switch">
+                            <input type="checkbox">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="notify-item">
+                        <span>Push Notifications</span>
+                        <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="notify-item">
+                        <span>Notification Frequency</span>
+                        <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <p class="hint">
+                    Connect to a scanner for quick document uploads
+                </p>
+
+                <button class="secondary scanner-btn">📷 CONNECT SCANNER</button>
+
+                <!-- Theme -->
+                <h3>SCANNER INTEGRATION</h3>
+                <div class="themes">
+                    <span class="theme blue"></span>
+                    <span class="theme dark"></span>
+                    <span class="theme light"></span>
+                </div>
+
+                <div class="save-wrap">
+                    <button class="primary save">SAVE CHANGES</button>
+                </div>
+
+            </div>
+
+        </main>
+    </div>
+
+    <script src="settings.js"></script>
+</body>
+</html> *@

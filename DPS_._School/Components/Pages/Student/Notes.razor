@@ -1,0 +1,121 @@
+@* @page "/student/notes"
+@layout StudentLayout
+
+<link href="css/student/notes.css" rel="stylesheet" />
+
+<h1>Notes</h1>
+
+<div class="box">Notes Section</div> *@
+
+@page "/student/notes"
+@layout StudentLayout
+
+<link href="css/notes.css" rel="stylesheet" />
+
+<div class="notes-container">
+
+    <h2 class="page-title">My Notes</h2>
+
+    <div class="notes-grid">
+
+        <!-- LEFT NOTES LIST -->
+        <div class="card notes-list">
+            <h3>Organic Chemistry Notes</h3>
+
+            <div class="note-item">
+                <span>Lab 1 Data</span>
+                <span class="price">$500.00</span>
+            </div>
+
+            <div class="note-item">
+                <span>Reaction Mechanisms</span>
+                <span class="price">$500.00</span>
+            </div>
+
+            <div class="note-item">
+                <span>Tuition Fee</span>
+                <span class="price">$315.50</span>
+            </div>
+
+            <div class="note-item">
+                <span>Midterm Review</span>
+                <span class="price">$300.00</span>
+            </div>
+
+            <div class="actions">
+                <button class="btn-primary" @onclick="OpenNewNote">New Note</button>
+                <button class="btn-icon" @onclick="OpenScan">
+                    📷
+                </button>
+            </div>
+        </div>
+
+        <!-- RIGHT NOTE PREVIEW -->
+        <div class="card preview">
+            <h3>Preview</h3>
+            <div class="paper">
+                <p>Organic Chemistry handwritten notes preview...</p>
+                <p>Reaction equations and formulas</p>
+                <p>Carbon chain rules</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- RECENT SCANS -->
+    <div class="card recent">
+        <h3>Recent Scans</h3>
+        <div class="scan-grid">
+            <div class="scan-box"></div>
+            <div class="scan-box"></div>
+            <div class="scan-box"></div>
+        </div>
+    </div>
+</div>
+
+<!-- NEW NOTE POPUP -->
+@if (showNewNote)
+{
+    <div class="popup-overlay" @onclick="ClosePopups">
+        <div class="popup" @onclick:stopPropagation>
+            <h3>New Note</h3>
+            <input placeholder="Note Title" />
+            <textarea placeholder="Write your notes..."></textarea>
+            <button class="btn-primary" @onclick="ClosePopups">Save</button>
+        </div>
+    </div>
+}
+
+<!-- SCAN POPUP -->
+@if (showScan)
+{
+    <div class="popup-overlay" @onclick="ClosePopups">
+        <div class="popup" @onclick:stopPropagation>
+            <h3>Scan Document</h3>
+            <p>Camera / Scanner connected</p>
+            <button class="btn-primary" @onclick="ClosePopups">Scan</button>
+        </div>
+    </div>
+}
+
+@code {
+    bool showNewNote = false;
+    bool showScan = false;
+
+    void OpenNewNote()
+    {
+        showNewNote = true;
+        showScan = false;
+    }
+
+    void OpenScan()
+    {
+        showScan = true;
+        showNewNote = false;
+    }
+
+    void ClosePopups()
+    {
+        showNewNote = false;
+        showScan = false;
+    }
+}

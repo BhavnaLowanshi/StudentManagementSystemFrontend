@@ -1,0 +1,143 @@
+@page "/teacher/exams"
+@layout TeacherLayout
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Create New Exam</title>
+    <link rel="stylesheet" href="exams.css">
+</head>
+<body>
+
+    <div class="app">
+
+        @* <!-- Sidebar -->
+        <aside class="sidebar">
+            <h2 class="logo">TEACHER HUB</h2>
+
+            <ul class="menu">
+                <li class="active">Dashboard</li>
+                <li>My Timetable</li>
+                <li>Courses</li>
+                <li>Tasks</li>
+                <li>Timetings</li>
+            </ul>
+        </aside> *@
+
+        <!-- Main Content -->
+        <main class="content">
+
+            <!-- Topbar -->
+            <div class="topbar">
+                <input type="text" placeholder="Search">
+                <div class="icons">
+                    <span>🔔</span>
+                    <span>👤</span>
+                </div>
+            </div>
+
+            <!-- Card -->
+            <div class="card">
+
+                <!-- Create Exam -->
+                <h1>CREATE NEW EXAM</h1>
+
+                <div class="form-grid">
+                    <div>
+                        <label>Subject</label>
+                        <select>
+                            <option>Exam Name</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label>Status</label>
+                        <span class="status-pill scheduled">Scheduled</span>
+                    </div>
+
+                    <div>
+                        <label>Date</label>
+                        <input type="date">
+                    </div>
+
+                    <div>
+                        <label>Duration</label>
+                        <input type="text" placeholder="Duration">
+                    </div>
+
+                    <div>
+                        <label>Total Marks</label>
+                        <select>
+                            <option>Total Marks</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label>Date</label>
+                        <input type="text" placeholder="Opened">
+                    </div>
+                </div>
+
+                <div class="buttons">
+                    <button class="primary">CREATE EXAM</button>
+                    <button class="secondary">📷 SCAN QUESTIONS</button>
+                </div>
+
+                <hr>
+
+                <!-- Upcoming Exams -->
+                <h2>UPCOMING EXAMS</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Subject</th>
+                            <th>Type</th>
+                            <th>Date</th>
+                            <th>Students Enrolled</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Exam Type</td>
+                            <td><span class="pill draft">Draft</span></td>
+                            <td><span class="pill draft">Draft</span></td>
+                            <td><span class="pill scheduled">Scheduled</span></td>
+                            <td><span class="pill draft">Draft</span></td>
+                        </tr>
+                        <tr>
+                            <td>Thu, 8 Science Lab</td>
+                            <td><span class="pill absent">Absent</span></td>
+                            <td>Draft</td>
+                            <td><span class="pill absent">Absent</span></td>
+                            <td><span class="pill absent">Absent</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <hr>
+
+                <!-- Question Bank -->
+                <h2>QUESTION BANK</h2>
+
+                <div class="question-bank">
+                    <input type="text" placeholder="Search Questions">
+                    <input type="text" placeholder="">
+                </div>
+
+                <div class="buttons space-between">
+                    <button class="secondary">📷 ADD FROM SCANNER</button>
+                    <button class="primary">VIEW RESULTS</button>
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,246 @@
+/* COMMON */
+.container {
+    max-width: 1200px;
+    margin: auto;
+}
+
+section {
+    padding: 80px 20px;
+}
+
+h2 {
+    text-align: center;
+    font-size: 36px;
+    color: #0b2d4d;
+}
+
+.section-subtitle {
+    text-align: center;
+    margin-bottom: 50px;
+    color: #555;
+}
+
+/* HERO */
+.admissions-hero {
+    background: linear-gradient(135deg, #0b2d4d, #1e73be);
+    color: white;
+    text-align: center;
+    padding: 100px 20px;
+}
+
+    .admissions-hero h1 {
+        font-size: 48px;
+    }
+
+/* PROCESS */
+.process-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.process-card {
+    background: #f4f9ff;
+    padding: 30px;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+.step {
+    display: inline-block;
+    background: #1e73be;
+    color: white;
+    width: 40px;
+    height: 40px;
+    line-height: 40px;
+    border-radius: 50%;
+    margin-bottom: 10px;
+}
+
+/* INFO */
+.info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+
+.requirements ul {
+    list-style: none;
+    padding: 0;
+}
+
+.requirements li {
+    margin-bottom: 10px;
+}
+
+.date-card {
+    background: #f4f9ff;
+    padding: 20px;
+    border-radius: 14px;
+    margin-bottom: 15px;
+}
+
+/* FORM */
+.application-form {
+    background: #f9fbff;
+}
+
+.form-card {
+    max-width: 700px;
+    margin: auto;
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.1);
+}
+
+    .form-card input,
+    .form-card select,
+    .form-card textarea {
+        width: 100%;
+        padding: 12px;
+        margin-bottom: 15px;
+        border-radius: 10px;
+        border: 1px solid #ccc;
+    }
+
+    .form-card button {
+        width: 100%;
+        padding: 15px;
+        background: linear-gradient(135deg, #0b2d4d, #1e73be);
+        color: white;
+        border: none;
+        border-radius: 12px;
+        font-size: 16px;
+    }
+
+.terms {
+    text-align: center;
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+/* HELP */
+.admission-help {
+    background: linear-gradient(135deg, #0b2d4d, #1e73be);
+    color: white;
+    text-align: center;
+}
+
+.help-buttons span {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    padding: 12px 25px;
+    border-radius: 12px;
+    margin: 10px;
+}
+
+
+
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #fff;
+}
+
+.admission-section {
+  padding: 60px 80px;
+}
+
+.admission-container {
+  display: flex;
+  gap: 60px;
+  align-items: flex-start;
+}
+
+/* LEFT */
+.requirements {
+  flex: 1;
+}
+
+    .requirements h2 {
+/*        font-size: 32px;*/
+        color: #0b1c3d;
+        text-align: left;
+    }
+
+.requirements p {
+  color: #555;
+  margin-bottom: 30px;
+}
+
+.requirements ul {
+  list-style: none;
+  padding: 0;
+}
+
+.requirements li {
+  display: flex;
+  align-items: center;
+  margin-bottom: 18px;
+  font-size: 16px;
+}
+
+.check {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid #1e88ff;
+  color: #1e88ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  margin-right: 14px;
+}
+
+/* RIGHT CARD */
+/*.dates-card {
+  width: 380px;
+  background: #fff;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}*/
+
+.dates-card {
+    width: 100%;
+    max-width: 480px;
+    background: #fff;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+
+.dates-card h3 {
+  font-size: 22px;
+  margin-bottom: 25px;
+  color: #0b1c3d;
+}
+
+.date-item {
+  display: flex;
+  gap: 15px;
+  background: #f1f7ff;
+  padding: 16px;
+  border-radius: 12px;
+  margin-bottom: 15px;
+}
+
+.date-item strong {
+  display: block;
+  font-size: 16px;
+}
+
+.date-item p {
+  margin: 4px 0 0;
+  color: #555;
+  font-size: 14px;
+}
+
+.icon {
+  font-size: 22px;
+  color: #1e88ff;
+}

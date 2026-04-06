@@ -1,0 +1,31 @@
+@inherits LayoutComponentBase
+@inject NavigationManager Nav
+
+<div class="layout">
+    <aside class="sidebar">
+        <h3>Teacher Panel</h3>
+
+        <NavLink href="/teacher/dashboard">Dashboard</NavLink>
+        <NavLink href="/student/dashboard">Students</NavLink>
+        @* <NavLink href="/teacher/students">Students</NavLink> *@
+        <NavLink href="/teacher/attendance">Attendance</NavLink>
+        <NavLink href="/teacher/exams">Exams</NavLink>
+        <NavLink href="/teacher/leaves">Leaves</NavLink>
+        <NavLink href="/teacher/syllabus">Syllabus</NavLink>
+        <NavLink href="/teacher/promotion">Promotion</NavLink>
+        <NavLink href="/teacher/settings">Settings</NavLink>
+
+        <div class="logout">
+            <button @onclick="Logout">Logout</button>
+        </div>
+    </aside>
+
+    <main class="content">
+        @Body
+
+    </main>
+</div>
+
+@code {
+    void Logout() => Nav.NavigateTo("/login", true);
+}

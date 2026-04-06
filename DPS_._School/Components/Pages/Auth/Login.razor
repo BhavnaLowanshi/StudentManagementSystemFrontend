@@ -1,0 +1,390 @@
+﻿@page "/login"
+@using System.ComponentModel.DataAnnotations
+@layout AuthLayout
+@rendermode RenderMode.InteractiveServer
+
+@using System.Net.Http.Json
+@inject HttpClient Http
+@inject NavigationManager NavigationManager
+
+<div class="auth-wrapper">
+    <div class="auth-container split-layout">
+
+        <!-- LEFT IMAGE -->
+        <div class="auth-image">
+            <img src="/images/loginimage.jpg" alt="Login Image" />
+        </div>
+
+        <!-- RIGHT LOGIN CARD -->
+        <div class="auth-card">
+            <h2>Login</h2>
+
+            <!-- FIXED: Proper EditForm with Blazor components -->
+            <EditForm Model="@login" FormName="loginForm" OnValidSubmit="LoginUser">
+                <DataAnnotationsValidator />
+                <ValidationSummary class="validation-summary" />
+
+                <!-- ROLE - FIXED: Using InputSelect -->
+                <div class="form-group">
+                    <InputSelect @bind-Value="login.Role" class="form-control">
+                        <option value="">Select Role</option>
+                        <option value="Super Admin">Super Admin</option>
+                        <option value="Teacher">Teacher</option>
+                        <option value="Student">Student</option>
+                    </InputSelect>
+                    <ValidationMessage For="@(() => login.Role)" class="validation-message" />
+                </div>
+
+                <!-- EMAIL - FIXED: Using InputText -->
+                <div class="form-group">
+                    <InputText @bind-Value="login.Email" class="form-control" placeholder="Email" />
+                    <ValidationMessage For="@(() => login.Email)" class="validation-message" />
+                </div>
+
+                <!-- PASSWORD - FIXED: Using InputText -->
+                <div class="form-group password-wrapper">
+                    <InputText @bind-Value="login.Password"
+                               class="form-control"
+                               type="@PasswordInputType"
+                               placeholder="Password" />
+                    <i class="eye-icon fa @(ShowPassword ? "fa-eye-slash" : "fa-eye")"
+                       @onclick="TogglePassword">
+                    </i>
+                    <ValidationMessage For="@(() => login.Password)" class="validation-message" />
+                </div>
+
+                <!-- REMEMBER + FORGOT -->
+                <div class="remember-forgot">
+                    <label class="remember">
+                        <InputCheckbox @bind-Value="RememberMe" />
+                        Remember me
+                    </label>
+
+                    <a href="/forgot-password" class="forgot">
+                        Forgot password?
+                    </a>
+                </div>
+
+                <button class="btn-primary" type="submit">
+                    Log In
+                </button>
+            </EditForm>
+
+            <div class="auth-footer">
+                Don't have an account?
+                <a href="/signup">Sign Up</a>
+            </div>
+
+            <!-- DIVIDER -->
+            <div class="divider">Or</div>
+
+            <!-- GOOGLE LOGIN -->
+            <button class="google-btn" type="button">
+                <img src="/images/googlelogo.jpg" alt="Google" />
+                Sign in with Google
+            </button>
+
+            <!-- BACK TO HOME -->
+            <button class="back-home-btn" type="button" @onclick="GoToHome">
+                ← Back to Home
+            </button>
+        </div>
+    </div>
+</div>
+
+@code {
+    // MODEL
+    LoginModel login = new();
+    bool RememberMe = false;
+    private bool ShowPassword = false;
+
+    private string PasswordInputType => ShowPassword ? "text" : "password";
+
+    private void TogglePassword()
+    {
+        ShowPassword = !ShowPassword;
+    }
+
+    void GoToHome()
+    {
+        NavigationManager.NavigateTo("/", true);
+    }
+
+
+
+    // ================= LOGIN API =================
+    async Task LoginUser()
+    {
+        try
+        {
+            var response = await Http.PostAsJsonAsync("api/auth/login", login);
+
+            if (!response.IsSuccessStatusCode)
+            {
+                var errorContent = await response.Content.ReadAsStringAsync();
+                Console.WriteLine($"Login failed: {response.StatusCode}");
+                Console.WriteLine($"Error: {errorContent}");
+                return;
+            }
+
+            var result = await response.Content.ReadFromJsonAsync<LoginResponse>();
+
+            if (result == null)
+            {
+                Console.WriteLine("Login response is null");
+                return;
+            }
+
+            // Role के according redirect
+            switch (result.Role?.Trim().ToLower())
+            {
+                case "super admin":
+                case "superadmin":
+                case "super-admin":
+                    NavigationManager.NavigateTo("/superadmin/dashboard", true);
+                    break;
+
+                case "teacher":
+                    NavigationManager.NavigateTo("/teacher/dashboard", true);
+                    break;
+
+                case "student":
+                    NavigationManager.NavigateTo("/student/dashboard", true);
+                    break;
+
+                default:
+                    Console.WriteLine($"Unknown role: {result.Role}");
+                    break;
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Login error: {ex.Message}");
+        }
+    }
+
+    // DTO
+    public class LoginModel
+    {
+        [Required(ErrorMessage = "Role is required")]
+        public string? Role { get; set; }
+
+        [Required(ErrorMessage = "Email is required")]
+        [EmailAddress(ErrorMessage = "Enter valid email")]
+        public string? Email { get; set; }
+
+        [Required(ErrorMessage = "Password is required")]
+        public string? Password { get; set; }
+    }
+
+    public class LoginResponse
+    {
+        public string? Role { get; set; }
+    }
+} 
+
+
+@* @page "/login"
+@using System.ComponentModel.DataAnnotations
+@layout AuthLayout
+@using System.Net.Http.Json
+@inject HttpClient Http
+@inject NavigationManager NavigationManager
+
+<div class="auth-wrapper">
+    <div class="auth-container split-layout">
+
+        <!-- LEFT IMAGE -->
+        <div class="auth-image">
+            <img src="/images/loginimage.jpg" alt="Login Image" />
+        </div>
+
+        <!-- RIGHT LOGIN CARD -->
+        <div class="auth-card">
+            <h2>Login</h2>
+
+            <!-- SIMPLE FORM WITH PROPER BINDING -->
+            <form @formname="loginForm" @onsubmit="LoginUser" @onsubmit:preventDefault>
+
+                <!-- ROLE -->
+                <div class="form-group">
+                    <select class="form-control"
+                            value="@login.Role"
+                            @onchange="e => login.Role = e.Value?.ToString()">
+                        <option value="">Select Role</option>
+                        <option value="Super Admin">Super Admin</option>
+                        <option value="Teacher">Teacher</option>
+                        <option value="Student">Student</option>
+                    </select>
+                    @if (string.IsNullOrEmpty(login.Role))
+                    {
+                        <span class="text-danger">Role is required</span>
+                    }
+                </div>
+
+                <!-- EMAIL -->
+                <div class="form-group">
+                    <input type="email"
+                           class="form-control"
+                           placeholder="Email"
+                           value="@login.Email"
+                           @oninput="e => login.Email = e.Value?.ToString()" />
+                    @if (string.IsNullOrEmpty(login.Email))
+                    {
+                        <span class="text-danger">Email is required</span>
+                    }
+                </div>
+
+                <!-- PASSWORD -->
+                <div class="form-group password-wrapper">
+                    <input type="@PasswordInputType"
+                           class="form-control"
+                           placeholder="Password"
+                           value="@login.Password"
+                           @oninput="e => login.Password = e.Value?.ToString()" />
+                    <i class="eye-icon fa @(ShowPassword ? "fa-eye-slash" : "fa-eye")"
+                       @onclick="TogglePassword"
+                       style="cursor: pointer;">
+                    </i>
+                    @if (string.IsNullOrEmpty(login.Password))
+                    {
+                        <span class="text-danger">Password is required</span>
+                    }
+                </div>
+
+                <!-- REMEMBER -->
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox"
+                               checked="@RememberMe"
+                               @onchange="@((e) => RememberMe = (bool)e.Value)" />
+                        Remember me
+                    </label>
+                </div>
+
+                <button class="btn-primary" type="submit">
+                    Log In
+                </button>
+            </form>
+
+            <div class="auth-footer">
+                Don't have an account?
+                <a href="/signup">Sign Up</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    LoginModel login = new();
+    bool RememberMe = false;
+    private bool ShowPassword = false;
+
+    private string PasswordInputType => ShowPassword ? "text" : "password";
+
+    private void TogglePassword()
+    {
+        ShowPassword = !ShowPassword;
+    }
+
+    void GoToHome()
+    {
+        NavigationManager.NavigateTo("/", true);
+    }
+
+    // ================= LOGIN API =================
+    async Task LoginUser()
+    {
+        Console.WriteLine("================================");
+        Console.WriteLine("LoginUser method CALLED!");
+        Console.WriteLine($"Role: '{login.Role}'");
+        Console.WriteLine($"Email: '{login.Email}'");
+        Console.WriteLine($"Password: '{login.Password}'");
+        Console.WriteLine("================================");
+
+        // Manual validation
+        if (string.IsNullOrWhiteSpace(login.Role))
+        {
+            Console.WriteLine("ERROR: Role is required");
+            return;
+        }
+
+        if (string.IsNullOrWhiteSpace(login.Email))
+        {
+            Console.WriteLine("ERROR: Email is required");
+            return;
+        }
+
+        if (string.IsNullOrWhiteSpace(login.Password))
+        {
+            Console.WriteLine("ERROR: Password is required");
+            return;
+        }
+
+        Console.WriteLine("All fields are valid! Proceeding with API call...");
+
+        try
+        {
+            var response = await Http.PostAsJsonAsync("api/auth/login", login);
+
+            Console.WriteLine($"Response Status: {response.StatusCode}");
+
+            if (!response.IsSuccessStatusCode)
+            {
+                var errorContent = await response.Content.ReadAsStringAsync();
+                Console.WriteLine($"Login failed: {response.StatusCode}");
+                Console.WriteLine($"Error: {errorContent}");
+                return;
+            }
+
+            var result = await response.Content.ReadFromJsonAsync<LoginResponse>();
+
+            if (result == null)
+            {
+                Console.WriteLine("Login response is null");
+                return;
+            }
+
+            Console.WriteLine($"Login successful! Role: {result.Role}");
+
+            // Role के according redirect
+            switch (result.Role?.Trim().ToLower())
+            {
+                case "super admin":
+                case "superadmin":
+                case "super-admin":
+                    NavigationManager.NavigateTo("/superadmin/dashboard", true);
+                    break;
+
+                case "teacher":
+                    NavigationManager.NavigateTo("/teacher/dashboard", true);
+                    break;
+
+                case "student":
+                    NavigationManager.NavigateTo("/student/dashboard", true);
+                    break;
+
+                default:
+                    Console.WriteLine($"Unknown role: {result.Role}");
+                    break;
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Login error: {ex.Message}");
+            Console.WriteLine($"Stack Trace: {ex.StackTrace}");
+        }
+    }
+
+    public class LoginModel
+    {
+        public string? Role { get; set; }
+        public string? Email { get; set; }
+        public string? Password { get; set; }
+    }
+
+    public class LoginResponse
+    {
+        public string? Role { get; set; }
+    }
+} *@

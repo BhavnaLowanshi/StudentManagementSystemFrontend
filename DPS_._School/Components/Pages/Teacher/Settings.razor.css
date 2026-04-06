@@ -1,0 +1,217 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #9cc3f6, #6ea4e7);
+    height: 100vh;
+}
+
+/* Layout */
+.app {
+    display: flex;
+    height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 240px;
+    background: linear-gradient(180deg, #1b376f, #2c5fae);
+    color: #fff;
+    padding: 20px;
+    border-radius: 20px 0 0 20px;
+}
+
+.logo {
+    margin-bottom: 30px;
+}
+
+.menu {
+    list-style: none;
+}
+
+    .menu li {
+        padding: 12px 15px;
+        border-radius: 8px;
+        margin-bottom: 10px;
+        cursor: pointer;
+    }
+
+        .menu li.active,
+        .menu li:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+/* Content */
+.content {
+    flex: 1;
+    padding: 25px;
+}
+
+/* Topbar */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+    .topbar input {
+        width: 300px;
+        padding: 10px 15px;
+        border-radius: 10px;
+        border: none;
+    }
+
+.icons span {
+    font-size: 20px;
+    margin-left: 15px;
+}
+
+/* Card */
+.card {
+    background: #f6f9ff;
+    border-radius: 20px;
+    padding: 25px;
+}
+
+h1 {
+    color: #1b376f;
+    margin-bottom: 20px;
+}
+
+h3 {
+    margin: 20px 0 10px;
+    color: #1b376f;
+}
+
+/* Profile */
+.profile-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 15px;
+}
+
+    .profile-grid input,
+    .profile-grid select {
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+    }
+
+/* Notifications */
+.notify-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.notify-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.hint {
+    margin: 15px 0;
+    color: #555;
+}
+
+/* Switch */
+.switch {
+    position: relative;
+    width: 45px;
+    height: 24px;
+}
+
+    .switch input {
+        display: none;
+    }
+
+.slider {
+    position: absolute;
+    background: #ccc;
+    border-radius: 30px;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    cursor: pointer;
+}
+
+    .slider:before {
+        content: "";
+        position: absolute;
+        width: 18px;
+        height: 18px;
+        background: white;
+        border-radius: 50%;
+        top: 3px;
+        left: 3px;
+        transition: 0.3s;
+    }
+
+.switch input:checked + .slider {
+    background: #2f6de1;
+}
+
+    .switch input:checked + .slider:before {
+        transform: translateX(21px);
+    }
+
+/* Buttons */
+.primary {
+    background: #2f6de1;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.secondary {
+    background: #eaf1ff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.scanner-btn {
+    margin-bottom: 20px;
+}
+
+/* Theme dots */
+.themes {
+    display: flex;
+    gap: 12px;
+}
+
+.theme {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+    .theme.blue {
+        background: #2f6de1;
+    }
+
+    .theme.dark {
+        background: #1b376f;
+    }
+
+    .theme.light {
+        background: #eaf1ff;
+        border: 1px solid #ccc;
+    }
+
+/* Save */
+.save-wrap {
+    text-align: center;
+    margin-top: 25px;
+}

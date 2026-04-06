@@ -1,0 +1,141 @@
+@page "/teacher/syllabus"
+@layout TeacherLayout
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Create / Edit Syllabus</title>
+    <link rel="stylesheet" href="syllabus.css">
+</head>
+<body>
+
+    <div class="app">
+
+        @* <!-- Sidebar -->
+        <aside class="sidebar">
+            <h2 class="logo">TEACHER HUB</h2>
+
+            <ul class="menu">
+                <li class="active">Dashboard</li>
+                <li>My Timetable</li>
+                <li>Courses</li>
+                <li>Tasks</li>
+                <li>Tirettings</li>
+            </ul>
+        </aside> *@
+
+        <!-- Main -->
+        <main class="content">
+
+            <!-- Topbar -->
+            <div class="topbar">
+                <input type="text" placeholder="Search">
+                <div class="icons">
+                    <span>🔔</span>
+                    <span>👤</span>
+                </div>
+            </div>
+
+            <!-- Card -->
+            <div class="card">
+
+                <h1>CREATE / EDIT SYLLABUS</h1>
+
+                <!-- Form -->
+                <div class="form-grid">
+                    <div>
+                        <label>Subject</label>
+                        <select>
+                            <option>English 9A</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label>Date</label>
+                        <input type="date">
+                    </div>
+
+                    <div>
+                        <label>Status</label>
+                        <span class="pill scheduled">Scheduled</span>
+                    </div>
+
+                    <div>
+                        <label>Term / Year</label>
+                        <select>
+                            <option>Term / Year</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label>Total Marks</label>
+                        <input type="text" placeholder="Total Marks">
+                    </div>
+
+                    <div class="full">
+                        <label>Syllabus Description / Topics</label>
+                        <textarea placeholder="Enter syllabus details..."></textarea>
+                    </div>
+                </div>
+
+                <div class="buttons">
+                    <button class="primary">CREATE EXAM</button>
+                    <button class="secondary">📷 CREATE SYLLABUS</button>
+                </div>
+
+                <hr>
+
+                <!-- Existing Syllabus -->
+                <h2>EXISTING SYLLABUS</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Subject</th>
+                            <th>Type</th>
+                            <th>Date</th>
+                            <th>Students Enrolled</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>English 9A</td>
+                            <td><span class="pill draft">Draft</span></td>
+                            <td><span class="pill draft">Draft</span></td>
+                            <td><span class="pill published">Published</span></td>
+                            <td><span class="pill draft">Draft</span></td>
+                        </tr>
+                        <tr>
+                            <td>Thu, 8 Science Lab</td>
+                            <td><span class="pill absent">Absent</span></td>
+                            <td>Draft</td>
+                            <td><span class="pill absent">Absent</span></td>
+                            <td><span class="pill danger">View/Edit</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <hr>
+
+                <!-- Existing Mini Syllabus -->
+                <h2>EXISTING MINI SYLLABUS</h2>
+
+                <div class="mini">
+                    <input type="text" placeholder="Math 101 Details">
+                    <input type="text">
+                </div>
+
+                <div class="buttons space-between">
+                    <button class="secondary">📷 ADD FROM SCANNER</button>
+                    <button class="primary">VIEW RESULTS</button>
+                </div>
+
+            </div>
+
+        </main>
+    </div>
+
+</body>
+</html>

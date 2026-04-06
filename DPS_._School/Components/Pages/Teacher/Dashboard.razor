@@ -1,0 +1,168 @@
+@* @page "/teacher/dashboard"
+@layout TeacherLayout
+
+<h1>Teacher Dashboard</h1>
+
+<div class="dashboard-container">
+
+    <h2 class="welcome-text">WELCOME, <span>[Teacher Name]</span></h2>
+
+    <!-- Filters -->
+    <div class="filters">
+        <select>
+            <option>Subject</option>
+        </select>
+
+        <select>
+            <option>Month & Year</option>
+        </select>
+
+        <span class="sort-text">Sort By: Status</span>
+    </div>
+
+    <!-- Top Cards -->
+    <div class="dashboard-grid">
+
+        <!-- My Classes -->
+        <div class="card">
+            <h4>MY CLASSES TODAY</h4>
+
+            <ul class="class-list">
+                <li><span>My English 9A</span><span>10:00 AM</span></li>
+                <li><span>Room – East Room</span><span>9:30 AM</span></li>
+                <li><span>Science Lab</span><span>12:00 PM</span></li>
+                <li><span>Noon Shift</span><span>5:56 PM</span></li>
+            </ul>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="card">
+            <h4>QUICK ACTIONS</h4>
+
+            <button class="action-btn">Mark Attendance</button>
+            <button class="action-btn secondary">View Timetable</button>
+        </div>
+
+        <!-- Attendance Rate -->
+        <div class="card center">
+            <div class="circle">
+                <span>75%</span>
+            </div>
+
+            <ul class="notes">
+                <li>Submitted grade for assignment</li>
+                <li>New leave requests</li>
+            </ul>
+        </div>
+
+    </div>
+
+    <!-- Recent Activity -->
+    <div class="card full">
+        <h4>RECENT ACTIVITY</h4>
+
+        <div class="activity">
+            <span>Create Attendance</span>
+            <span>25%</span>
+        </div>
+
+        <div class="activity">
+            <span>Create Assignment</span>
+            <span>15%</span>
+        </div>
+
+        <div class="activity">
+            <span>New leave request from Jane Doe</span>
+            <span>75%</span>
+        </div>
+    </div>
+
+</div>
+ *@
+
+
+    @page "/teacher/dashboard"
+@layout TeacherLayout
+@inject NavigationManager Nav
+
+
+
+<h1>Teacher Dashboard</h1>
+
+<div class="dashboard-container">
+
+    <h2 class="welcome-text">WELCOME, <span>[Teacher Name]</span></h2>
+
+    <div class="filters">
+        <select>
+            <option>Subject</option>
+        </select>
+
+        <select>
+            <option>Month & Year</option>
+        </select>
+
+        <span class="sort-text">Sort By: Status</span>
+    </div>
+
+    <div class="dashboard-grid">
+
+        <div class="card">
+            <h4>MY CLASSES TODAY</h4>
+            <ul class="class-list">
+                <li><span>My English 9A</span><span>10:00 AM</span></li>
+                <li><span>Room – East Room</span><span>9:30 AM</span></li>
+                <li><span>Science Lab</span><span>12:00 PM</span></li>
+                <li><span>Noon Shift</span><span>5:56 PM</span></li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h4>QUICK ACTIONS</h4>
+            <button class="action-btn">Mark Attendance</button>
+            <button class="action-btn secondary">View Timetable</button>
+        </div>
+
+        <div class="card center">
+            <div class="circle">
+                <span>75%</span>
+            </div>
+            <ul class="notes">
+                <li>Submitted grade for assignment</li>
+                <li>New leave requests</li>
+            </ul>
+        </div>
+
+    </div>
+
+    <div class="card full">
+        <h4>RECENT ACTIVITY</h4>
+
+        <div class="activity">
+            <span>Create Attendance</span>
+            <span>25%</span>
+        </div>
+
+        <div class="activity">
+            <span>Create Assignment</span>
+            <span>15%</span>
+        </div>
+
+        <div class="activity">
+            <span>New leave request from Jane Doe</span>
+            <span>75%</span>
+        </div>
+    </div>
+
+</div>
+
+<button class="back-btn" @onclick="GoBack">
+    ⬅ Back to Super Admin
+</button>
+
+@code {
+    void GoBack()
+    {
+        Nav.NavigateTo("/superadmin/dashboard");
+    }
+}

@@ -1,0 +1,104 @@
+@page "/teacher/promotion"
+@layout TeacherLayout
+
+<link href="css/teacher/notes.css" rel="stylesheet" />
+
+<h1>Notes</h1>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Promotion Management</title>
+    <link rel="stylesheet" href="promotion.css" />
+</head>
+<body>
+
+<div class="promotion-wrapper">
+
+    <!-- Promotion Form -->
+    <div class="promotion-card">
+        <h2>PROMOTION MANAGEMENT</h2>
+
+        <div class="promotion-content">
+
+            <!-- Left Form -->
+            <div class="promotion-form">
+                <select>
+                    <option>Select Teacher</option>
+                </select>
+
+                <select>
+                    <option>Select Position</option>
+                </select>
+
+                <input type="text" placeholder="Reason for Application" />
+
+                <button class="btn-primary">+ SUBMIT APPLICATION</button>
+            </div>
+
+            <!-- Right Eligibility -->
+            <div class="eligibility-box">
+                <h4>Eligibility Criteria:</h4>
+                <ul>
+                    <li>5+ Years Service</li>
+                    <li>Advanced Degree</li>
+                </ul>
+
+                <button class="btn-scan">
+                    📷 SCAN DOCUMENTS
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Promotion History -->
+    <div class="promotion-card">
+        <h2>PROMOTION HISTORY & STATUS</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Teacher</th>
+                    <th>Position</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Notes</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>John Smith</td>
+                    <td>Head of Math</td>
+                    <td>2023-05-10</td>
+                    <td><span class="badge approved">Approved</span></td>
+                    <td>Excellent candidate.</td>
+                </tr>
+                <tr>
+                    <td>Jane Doe</td>
+                    <td>Senior Teacher</td>
+                    <td>2024-01-15</td>
+                    <td><span class="badge pending">Pending</span></td>
+                    <td>Under Review.</td>
+                </tr>
+                <tr>
+                    <td>Mark Chen</td>
+                    <td>—</td>
+                    <td>2023-11-20</td>
+                    <td><span class="badge rejected">Rejected</span></td>
+                    <td>Insufficient experience.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="notice">
+            <strong>IMPORTANT NOTICES</strong><br />
+            All promotion decisions are made quarterly.
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
+

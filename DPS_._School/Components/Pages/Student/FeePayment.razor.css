@@ -1,0 +1,130 @@
+.fee-page {
+    padding: 20px;
+}
+
+.page-title {
+    font-size: 22px;
+    color: #1e3a8a;
+    margin-bottom: 15px;
+}
+
+.fee-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.card {
+    background: #f8fbff;
+    border-radius: 14px;
+    padding: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+.card-title {
+    color: #1e40af;
+    margin-bottom: 10px;
+}
+
+.fee-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+}
+
+.total-box {
+    background: #3b82f6;
+    color: white;
+    padding: 10px;
+    border-radius: 10px;
+    margin-top: 10px;
+    text-align: center;
+}
+
+.radio {
+    display: block;
+    margin: 6px 0;
+}
+
+.input {
+    width: 100%;
+    padding: 8px;
+    margin-top: 8px;
+    border-radius: 8px;
+    border: 1px solid #c7d2fe;
+}
+
+.scan-btn {
+    margin-top: 10px;
+    background: #3b82f6;
+    color: white;
+    border: none;
+    padding: 8px;
+    width: 100%;
+    border-radius: 10px;
+}
+
+.history-card {
+    margin-top: 20px;
+}
+
+.history-table {
+    width: 100%;
+    font-size: 13px;
+}
+
+    .history-table th {
+        text-align: left;
+    }
+
+.paid {
+    color: #2563eb;
+    font-weight: bold;
+}
+
+.confirm-btn {
+    margin-top: 20px;
+    width: 100%;
+    background: #2563eb;
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 14px;
+    font-size: 16px;
+}
+
+.popup-bg {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.popup {
+    background: white;
+    padding: 20px;
+    border-radius: 14px;
+    width: 260px;
+    text-align: center;
+}
+
+.scanner-box {
+    height: 120px;
+    background: #e0ecff;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    margin: 10px 0;
+}
+
+.close {
+    background: #ef4444;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 8px;
+}

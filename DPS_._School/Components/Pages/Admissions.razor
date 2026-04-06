@@ -1,0 +1,190 @@
+@page "/admission"
+@layout PublicLayout
+@inject NavigationManager Nav
+<link href="css/admissions.css" rel="stylesheet" />
+
+
+
+
+<!-- ================= ADMISSIONS HERO ================= -->
+<section class="admissions-hero">
+    <div class="container">
+        <h1>Admissions</h1>
+        <p>
+            Join the BrightStart Academy family! We're excited to welcome
+            new students who are eager to learn and grow with us.
+        </p>
+    </div>
+</section>
+
+<!-- ================= ADMISSION PROCESS ================= -->
+<section class="admission-process">
+    <div class="container">
+        <h2>Admission Process</h2>
+        <p class="section-subtitle">
+            Four simple steps to become part of our school community
+        </p>
+
+        <div class="process-grid">
+            <div class="process-card">
+                <span class="step">1</span>
+                <h3>Submit Application</h3>
+                <p>Complete and submit the online application form</p>
+            </div>
+
+            <div class="process-card">
+                <span class="step">2</span>
+                <h3>Document Verification</h3>
+                <p>Provide required documents for verification</p>
+            </div>
+
+            <div class="process-card">
+                <span class="step">3</span>
+                <h3>Assessment & Interview</h3>
+                <p>Student assessment and parent interview</p>
+            </div>
+
+            <div class="process-card">
+                <span class="step">4</span>
+                <h3>Admission Decision</h3>
+                <p>Receive admission decision within 2 weeks</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= REQUIREMENTS & DATES ================= -->
+@* <section class="admission-info">
+    <div class="container info-grid">
+
+        <div class="requirements">
+            <h2>Admission Requirements</h2>
+            <ul>
+                <li>Birth certificate or passport copy</li>
+                <li>Recent passport-sized photographs</li>
+                <li>Previous school records (if applicable)</li>
+                <li>Immunization records</li>
+                <li>Proof of residence</li>
+                <li>Parent/Guardian identification</li>
+            </ul>
+        </div>
+
+        <div class="important-dates">
+            <h2>Important Dates</h2>
+
+            <div class="date-card">
+                <h4>Application Opens</h4>
+                <p>January 15, 2025</p>
+            </div>
+
+            <div class="date-card">
+                <h4>Application Deadline</h4>
+                <p>April 30, 2025</p>
+            </div>
+
+            <div class="date-card">
+                <h4>Academic Year Begins</h4>
+                <p>September 1, 2025</p>
+            </div>
+        </div>
+
+    </div>
+</section> *@
+
+<section class="admission-section">
+    <div class="admission-container">
+
+        <!-- LEFT -->
+        <div class="requirements">
+            <h2>Admission Requirements</h2>
+            <p>Please ensure you have the following documents ready when submitting your application:</p>
+
+            <ul>
+                <li><span class="check">✓</span> Birth certificate or passport copy</li>
+                <li><span class="check">✓</span> Recent passport-sized photographs</li>
+                <li><span class="check">✓</span> Previous school records (if applicable)</li>
+                <li><span class="check">✓</span> Immunization records</li>
+                <li><span class="check">✓</span> Proof of residence</li>
+                <li><span class="check">✓</span> Parent/Guardian identification</li>
+            </ul>
+        </div>
+
+        <!-- RIGHT -->
+        <div class="dates-card">
+            <h3>Important Dates</h3>
+
+            <div class="date-item">
+                <div class="icon">📅</div>
+                <div>
+                    <strong>Application Opens</strong>
+                    <p>January 15, 2025</p>
+                </div>
+            </div>
+
+            <div class="date-item">
+                <div class="icon">📅</div>
+                <div>
+                    <strong>Application Deadline</strong>
+                    <p>April 30, 2025</p>
+                </div>
+            </div>
+
+            <div class="date-item">
+                <div class="icon">📅</div>
+                <div>
+                    <strong>Academic Year Begins</strong>
+                    <p>September 1, 2025</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ================= ONLINE APPLICATION FORM ================= -->
+<section class="application-form">
+    <div class="container">
+        <h2>Online Application Form</h2>
+        <p class="section-subtitle">
+            Fill out the form below to begin your admission journey
+        </p>
+
+        <form class="form-card">
+            <input type="text" placeholder="Student Full Name *" required>
+            <input type="date" required>
+
+            <select required>
+                <option>Select Grade</option>
+                <option>Grade 1</option>
+                <option>Grade 2</option>
+                <option>Grade 3</option>
+            </select>
+
+            <input type="text" placeholder="Parent / Guardian Name *" required>
+            <input type="email" placeholder="Email Address *" required>
+            <input type="tel" placeholder="Phone Number *" required>
+            <textarea placeholder="Home Address *"></textarea>
+
+            <button type="submit">Submit Application</button>
+            <p class="terms">
+                By submitting this form, you agree to our terms and conditions.
+            </p>
+        </form>
+    </div>
+</section>
+
+<!-- ================= HELP SECTION ================= -->
+<section class="admission-help">
+    <div class="container">
+        <h2>Need Help with Your Application?</h2>
+        <p>
+            Our admissions team is here to assist you throughout the process.
+        </p>
+
+        <div class="help-buttons">
+            <span>(555) 123-4567</span>
+            <span>admissions@brightstart.edu</span>
+        </div>
+    </div>
+</section>

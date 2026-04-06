@@ -1,0 +1,161 @@
+@page "/student/attendance"
+@layout StudentLayout
+
+<h2 class="page-title">ATTENDANCE</h2>
+
+<div class="filters">
+    <select>
+        <option>Calculus I</option>
+        <option>Physics II</option>
+    </select>
+
+    <input type="text" value="Week of: Nov 13 - 17" />
+
+    <button class="sort-btn">Sort By: Date</button>
+
+    <button class="add-btn" @onclick="OpenAddModal">+ Add</button>
+</div>
+
+<div class="card">
+    <table>
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Status</th>
+                @* <th>Status</th> *@
+                <th>Notes</th>
+                <th>Session</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in AttendanceList)
+            {
+                <tr>
+                    <td>@item.Date</td>
+
+                    <td><span class="badge present">@item.Status1</span></td>
+                    @* <td><span class="badge present">@item.Status2</span></td> *@
+
+                    <td>@item.Notes</td>
+
+                    <td><span class="badge session">@item.Session</span></td>
+
+                    <td>
+                        <button class="edit" @onclick="() => OpenEditModal(item)">Edit</button>
+                        <button class="delete" @onclick="() => Delete(item)">Delete</button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<div class="summary">
+    <div>Total Sessions: <strong>5</strong></div>
+    <div>Present: <strong>4</strong></div>
+    <div>Absent: <strong>1</strong></div>
+    <div>Weekly Attendance Rate: <strong>80%</strong></div>
+</div>
+
+@if (ShowModal)
+{
+    <div class="modal-backdrop">
+        <div class="modal" style="display:block;">
+            <h3>@(IsEdit ? "Edit Attendance" : "Add Attendance")</h3>
+
+            <input placeholder="Date" @bind="Current.Date" />
+            <input placeholder="Status 1" @bind="Current.Status1" />
+            @* <input placeholder="Status 2" @bind="Current.Status2" /> *@
+            <input placeholder="Notes" @bind="Current.Notes" />
+            <input placeholder="Session" @bind="Current.Session" />
+
+            <div class="modal-actions">
+                <button class="add-btn" @onclick="Save">Save</button>
+                <button class="delete" @onclick="Close">Cancel</button>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+
+    List<AttendanceModel> AttendanceList = new()
+    {
+        new AttendanceModel { Date="Mon, Nov 13", Status1="Present", Status2="Present", Notes="Sick", Session="Present" },
+        new AttendanceModel { Date="Tue, Nov 14", Status1="Absent", Status2="Absent", Notes="", Session="Present" },
+        new AttendanceModel { Date="Wed, Nov 15", Status1="Present", Status2="Present", Notes="", Session="Present" },
+        new AttendanceModel { Date="Thu, Nov 16", Status1="Present", Status2="Present", Notes="Sick", Session="Present" },
+        new AttendanceModel { Date="Fri, Nov 17", Status1="Absent", Status2="Absent", Notes="", Session="Present" },
+        new AttendanceModel { Date="Sat, Nov 18", Status1="Present", Status2="Present", Notes="", Session="Present" },
+    };
+
+    AttendanceModel Current = new();
+    AttendanceModel? EditingItem;
+
+    bool ShowModal = false;
+    bool IsEdit = false;
+
+    void OpenAddModal()
+    {
+        Current = new AttendanceModel();
+        IsEdit = false;
+        EditingItem = null;
+        ShowModal = true;
+    }
+
+    void OpenEditModal(AttendanceModel item)
+    {
+        EditingItem = item;
+        IsEdit = true;
+
+        Current = new AttendanceModel
+        {
+            Date = item.Date,
+            Status1 = item.Status1,
+            Status2 = item.Status2,
+            Notes = item.Notes,
+            Session = item.Session
+        };
+
+        ShowModal = true;
+    }
+
+    void Save()
+    {
+        if (IsEdit && EditingItem != null)
+        {
+            EditingItem.Date = Current.Date;
+            EditingItem.Status1 = Current.Status1;
+            //  
+            EditingItem.Notes = Current.Notes;
+            EditingItem.Session = Current.Session;
+        }
+        else
+        {
+            AttendanceList.Add(Current);
+        }
+
+        Close();
+    }
+
+    void Delete(AttendanceModel item)
+    {
+        AttendanceList.Remove(item);
+    }
+
+    void Close()
+    {
+        ShowModal = false;
+    }
+
+    class AttendanceModel
+    {
+        public string Date { get; set; } = "";
+        public string Status1 { get; set; } = "";
+        public string Status2 { get; set; } = "";
+        public string Notes { get; set; } = "";
+        public string Session { get; set; } = "";
+    }
+}

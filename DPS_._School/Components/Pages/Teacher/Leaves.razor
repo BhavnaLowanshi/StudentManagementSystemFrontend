@@ -1,0 +1,89 @@
+@page "/teacher/leaves"
+@layout TeacherLayout
+
+<link href="css/teacher-leaves.css" rel="stylesheet" />
+
+<div class="leave-container">
+
+    <h2 class="page-title">Leave Requests</h2>
+
+    <select class="dropdown">
+        <option>Context I</option>
+        <option>Context II</option>
+    </select>
+
+    <div class="leave-grid">
+
+        <!-- APPLY FOR LEAVE -->
+        <div class="card">
+            <h3>Apply for Leave</h3>
+
+            <div class="form-row">
+                <select>
+                    <option>Leave Type</option>
+                    <option>Sick Leave</option>
+                    <option>Casual Leave</option>
+                </select>
+
+                <input type="date" />
+            </div>
+
+            <div class="form-row">
+                <input type="date" />
+                <input type="date" />
+            </div>
+
+            <textarea placeholder="Reason for Leave"></textarea>
+
+            <button class="btn-primary">+ Submit Request</button>
+        </div>
+
+        <!-- REQUEST HISTORY -->
+        <div class="card">
+            <h3>Request History</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Start Date</th>
+                        <th>Type</th>
+                        <th>Comments</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="badge pending">Pending</span></td>
+                        <td><span class="badge blue">Present</span></td>
+                        <td><span class="badge red">Rejected</span></td>
+                    </tr>
+
+                    <tr>
+                        <td><span class="badge pending">Pending</span></td>
+                        <td><span class="badge blue">Plan</span></td>
+                        <td><span class="badge red">Mixed</span></td>
+                    </tr>
+
+                    <tr>
+                        <td><span class="badge approved">Approved</span></td>
+                        <td><span class="badge blue">Few</span></td>
+                        <td><span class="badge red">Rejected</span></td>
+                    </tr>
+
+                    <tr>
+                        <td><span class="badge approved">Absent</span></td>
+                        <td><span class="badge blue">Audit</span></td>
+                        <td><span class="badge red">Closed</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <!-- NOTICE -->
+    <div class="card notice">
+        <h4>Important Notices</h4>
+        <p>All leave requests must be submitted 48 hours in advance.</p>
+    </div>
+
+</div>

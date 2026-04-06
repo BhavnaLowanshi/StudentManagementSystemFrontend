@@ -1,0 +1,128 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* HERO */
+.about-hero {
+    background: linear-gradient(180deg, #0a2a4f, #1b6ec2);
+    color: white;
+    padding: 90px 20px;
+    text-align: center;
+}
+
+    .about-hero h1 {
+        font-size: 44px;
+    }
+
+    .about-hero p {
+        max-width: 800px;
+        margin: 15px auto 0;
+        font-size: 18px;
+    }
+
+/* INFO CARDS */
+.info-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 30px;
+    padding: 70px;
+}
+
+.info-card {
+    background: #f6faff;
+    border-radius: 18px;
+    padding: 35px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+}
+
+.icon {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.info-card ul {
+    padding-left: 18px;
+}
+
+/* STORY */
+.story-section {
+    display: flex;
+    gap: 50px;
+    padding: 80px;
+    align-items: center;
+}
+
+.story-text {
+    flex: 1;
+}
+
+.story-image img {
+    width: 100%;
+    border-radius: 24px;
+}
+
+.stats {
+    display: flex;
+    gap: 25px;
+    margin-top: 30px;
+}
+
+    .stats div {
+        background: white;
+        padding: 20px;
+        border-radius: 14px;
+        text-align: center;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    }
+
+/* LEADERSHIP */
+.leadership {
+    padding: 80px;
+    text-align: center;
+}
+
+.subtitle {
+    color: #555;
+    margin-bottom: 40px;
+}
+
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 30px;
+}
+
+.team-card {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    overflow: hidden;
+}
+
+    .team-card img {
+        width: 100%;
+        height: 260px;
+        object-fit: cover;
+    }
+
+/* ACHIEVEMENTS */
+.achievements {
+    background: linear-gradient(180deg, #0a2a4f, #1b6ec2);
+    color: white;
+    padding: 80px;
+    text-align: center;
+}
+
+.achievement-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.achievement-card {
+    background: rgba(255,255,255,0.15);
+    padding: 30px;
+    border-radius: 18px;
+}

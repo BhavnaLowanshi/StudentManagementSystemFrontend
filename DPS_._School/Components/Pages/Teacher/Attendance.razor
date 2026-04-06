@@ -1,0 +1,123 @@
+@page "/teacher/attendance"
+@layout TeacherLayout
+
+<link href="css/teacher/attendance.css" rel="stylesheet" />
+
+<h1>Attendance</h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Teacher Attendance</title>
+    <link rel="stylesheet" href="attendance.css">
+</head>
+<body>
+
+    <div class="app">
+
+        @* <!-- Sidebar -->
+        <aside class="sidebar">
+            <h2 class="logo">TEACHER HUB</h2>
+
+            <ul class="menu">
+                <li class="active">Dashboard</li>
+                <li>My Timetable</li>
+                <li>Courses</li>
+                <li>Timetable</li>
+                <li>Attendance</li>
+            </ul>
+        </aside> *@
+
+        <!-- Main Content -->
+        <main class="content">
+
+            <!-- Topbar -->
+            <div class="topbar">
+                <input type="text" placeholder="Search">
+                <div class="icons">
+                    <span>🔔</span>
+                    <span>👤</span>
+                </div>
+            </div>
+
+            <!-- Attendance Card -->
+            <div class="card">
+                <h1>TEACHER ATTENDANCE</h1>
+
+                <div class="filters">
+                    <select>
+                        <option>Subject</option>
+                    </select>
+                    <select>
+                        <option>Month & Year</option>
+                    </select>
+                    <span class="sort">Sort By: Status</span>
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Subject</th>
+                            <th>Status</th>
+                            <th>Session</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Mon, Sep 4 English 9A</td>
+                            <td>Math 101</td>
+                            <td><span class="badge present">Present</span></td>
+                            <td>Session 1</td>
+                        </tr>
+                        <tr>
+                            <td>Tue, Sep 6 English 9A</td>
+                            <td>Math 101</td>
+                            <td><span class="badge present">Present</span></td>
+                            <td>Session 1</td>
+                        </tr>
+                        <tr>
+                            <td>Wed, English 9A</td>
+                            <td>Math 101</td>
+                            <td><span class="badge present">Present</span></td>
+                            <td>Session 1</td>
+                        </tr>
+                        <tr>
+                            <td>Thu, 8 Science Lab</td>
+                            <td>Science</td>
+                            <td><span class="badge absent">Absent</span></td>
+                            <td>Session 2</td>
+                        </tr>
+                        <tr>
+                            <td>Fri, 8 Math 101</td>
+                            <td>Math 101</td>
+                            <td><span class="badge absent">Absent</span></td>
+                            <td>Session 1</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- Footer Stats -->
+                <div class="summary">
+                    <div class="stats">
+                        <p>Total Sessions: <b>5</b></p>
+                        <p class="dot blue">● Present: 4</p>
+                        <p class="dot red">● Absent: 1</p>
+                    </div>
+
+                    <div class="progress">
+                        <div class="circle">
+                            <span>80%</span>
+                        </div>
+                        <p>Monthly Attendance Rate</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

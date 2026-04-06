@@ -1,0 +1,104 @@
+@* @page "/SuperAdmin/noticeboard"
+@layout SuperAdminLayout
+
+<h2>NoticeBoard Page</h2>
+<p>Ye NoticeBoard ka content hoga.</p> *@
+
+
+
+@page "/superadmin/noticeboard"
+@layout SuperAdminLayout
+
+<h2 class="page-title">Notice Board</h2>
+
+<div class="notice-page">
+
+  <!-- HEADER -->
+  <div class="page-header">
+    <h2>NOTICE BOARD MANAGEMENT</h2>
+
+    <div class="header-actions">
+      <button class="primary-btn">CREATE NEW NOTICE</button>
+      <select>
+        <option>Target Audience</option>
+      </select>
+      <select>
+        <option>Date</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- CONTENT INPUT -->
+  <div class="content-box">
+    <input type="text" placeholder="Content" />
+    <button class="upload-btn">+ UPLOAD ATTACHMENT</button>
+  </div>
+
+  <!-- TABLE -->
+  <div class="table-card">
+    <table>
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Type</th>
+          <th>Due</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td>Admission No.</td>
+          <td>Paid</td>
+          <td>0</td>
+          <td><span class="badge published">Published</span></td>
+          <td><button class="action-btn">Edit</button></td>
+        </tr>
+
+        <tr>
+          <td>Assist Font Status</td>
+          <td>Paid</td>
+          <td>0</td>
+          <td><span class="badge published">Published</span></td>
+          <td><button class="action-btn">Edit</button></td>
+        </tr>
+
+        <tr>
+          <td>Reaction Mechanism</td>
+          <td>S1</td>
+          <td>—</td>
+          <td><span class="badge draft">Draft</span></td>
+          <td><button class="action-btn">Edit</button></td>
+        </tr>
+
+        <tr>
+          <td>Hidden Reasons</td>
+          <td>S1</td>
+          <td>30</td>
+          <td><span class="badge archived">Archived</span></td>
+          <td><button class="action-btn">Edit</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- DOCUMENTS -->
+  <div class="documents">
+    <div class="doc-header">
+      <h4>RECENT SCANNED DOCUMENTS</h4>
+      <button class="edit-btn">Edit</button>
+    </div>
+
+    <div class="doc-grid">
+      <div class="doc-card"></div>
+      <div class="doc-card"></div>
+    </div>
+
+    <div class="doc-footer">
+      <a href="#">VIEW ARCHIVED NOTICES</a>
+      <button class="primary-btn">SCAN DOCUMENT SLIP</button>
+    </div>
+  </div>
+
+</div>

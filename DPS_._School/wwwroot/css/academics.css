@@ -1,0 +1,195 @@
+/* ================= Global Reset ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+    background: #f8fafc;
+    color: #1e293b;
+    line-height: 1.6;
+}
+
+/* ================= Hero Section ================= */
+.academics-hero {
+    background: linear-gradient(135deg, #0f3c68, #1e88e5);
+    color: #fff;
+    text-align: center;
+    padding: 80px 20px;
+}
+
+    .academics-hero h1 {
+        font-size: 48px;
+        margin-bottom: 15px;
+    }
+
+    .academics-hero p {
+        max-width: 800px;
+        margin: auto;
+        font-size: 18px;
+        opacity: 0.95;
+    }
+
+/* ================= Section Common ================= */
+section {
+    padding: 70px 8%;
+}
+
+h2 {
+    text-align: center;
+    font-size: 36px;
+    margin-bottom: 12px;
+}
+
+.subtitle,
+.section-desc,
+.teaching-desc {
+    text-align: center;
+    color: #64748b;
+    max-width: 700px;
+    margin: 0 auto 50px;
+    font-size: 16px;
+}
+
+/* ================= Grid Layouts ================= */
+.subjects-grid,
+.levels-grid,
+.activities-grid,
+.teaching-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+/* ================= Cards ================= */
+.subject-card,
+.level-card,
+.activity-card,
+.teaching-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    transition: 0.3s ease;
+}
+
+    .subject-card:hover,
+    .level-card:hover,
+    .activity-card:hover,
+    .teaching-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 16px 35px rgba(0,0,0,0.12);
+    }
+
+    .subject-card h3,
+    .level-card h3,
+    .activity-card h3,
+    .teaching-card h3 {
+        margin: 18px 0 10px;
+        font-size: 20px;
+    }
+
+    .subject-card p,
+    .level-card p,
+    .activity-card p,
+    .teaching-card p {
+        font-size: 14px;
+        color: #475569;
+    }
+
+/* ================= Icons ================= */
+.icon {
+    width: 55px;
+    height: 55px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    color: #fff;
+}
+
+.blue {
+    background: #2563eb;
+}
+
+/*.purple {
+    background: #9333ea;
+}
+*/
+.green {
+    background: #16a34a;
+}
+
+/*.orange {
+    background: #f97316;
+}*/
+
+.pink {
+    background: #db2777;
+}
+
+.violet {
+    background: #6366f1;
+}
+
+.red {
+    background: #ef4444;
+}
+
+.teal {
+    background: #0d9488;
+}
+
+/* ================= Class Levels ================= */
+.level-card {
+    position: relative;
+}
+
+    .level-card .badge {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        width: 36px;
+        height: 36px;
+        background: #1e88e5;
+        color: #fff;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+    }
+
+    .level-card .age {
+        color: #1e88e5;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+
+/* ================= Activities ================= */
+.activities-section {
+    background: #f1f5f9;
+}
+
+/* ================= Teaching ================= */
+.teaching-section {
+    background: #ffffff;
+}
+
+/* ================= Responsive ================= */
+@media (max-width: 768px) {
+    .academics-hero h1 {
+        font-size: 36px;
+    }
+
+    h2 {
+        font-size: 30px;
+    }
+
+    section {
+        padding: 60px 6%;
+    }
+}

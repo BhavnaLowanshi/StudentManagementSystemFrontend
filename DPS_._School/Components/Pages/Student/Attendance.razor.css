@@ -1,0 +1,116 @@
+/*.box {
+    background: #ecfeff;
+    padding: 20px;
+    border-radius: 10px;
+}
+*/
+
+.page-title {
+    font-size: 26px;
+    margin-bottom: 20px;
+}
+
+.filters {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+    .filters select,
+    .filters input {
+        padding: 8px 12px;
+        border-radius: 8px;
+        border: 1px solid #c7d2fe;
+    }
+
+.sort-btn, .add-btn {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 16px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 12px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.badge {
+    padding: 4px 10px;
+    border-radius: 12px;
+    color: white;
+    font-size: 13px;
+}
+
+.present {
+    background: #60a5fa;
+}
+
+.session {
+    background: #2563eb;
+}
+
+.edit {
+    background: #22c55e;
+    color: white;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 6px;
+}
+
+.delete {
+    background: #ef4444;
+    color: white;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 6px;
+}
+
+.summary {
+    margin-top: 20px;
+    background: #f8fafc;
+    padding: 16px;
+    border-radius: 14px;
+    display: flex;
+    justify-content: space-between;
+}
+
+/* MODAL */
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal {
+    background: white;
+    padding: 20px;
+    width: 320px;
+    border-radius: 14px;
+}
+
+    .modal input {
+        width: 100%;
+        padding: 8px;
+        margin-bottom: 10px;
+    }
+
+.modal-actions {
+    display: flex;
+    justify-content: space-between;
+}

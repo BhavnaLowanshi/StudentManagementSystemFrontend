@@ -1,0 +1,179 @@
+/*.box {
+    background: #f8fafc;
+    padding: 20px;
+    border-radius: 10px;
+}*/
+
+
+
+.settings-page {
+    padding: 20px;
+}
+
+.page-title {
+    color: #1e3a8a;
+    margin-bottom: 15px;
+}
+
+.card {
+    background: #f8fbff;
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 16px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+.section-title {
+    color: #1e40af;
+    margin-bottom: 10px;
+}
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.input {
+    padding: 8px;
+    border-radius: 10px;
+    border: 1px solid #c7d2fe;
+}
+
+    .input.full {
+        width: 100%;
+        margin-top: 8px;
+    }
+
+.edit-btn {
+    background: #3b82f6;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 8px 12px;
+}
+
+.toggle-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 8px 0;
+}
+
+.switch {
+    position: relative;
+    width: 42px;
+    height: 22px;
+}
+
+    .switch input {
+        opacity: 0;
+    }
+
+.slider {
+    position: absolute;
+    inset: 0;
+    background: #c7d2fe;
+    border-radius: 22px;
+}
+
+    .slider::before {
+        content: "";
+        position: absolute;
+        width: 18px;
+        height: 18px;
+        background: white;
+        border-radius: 50%;
+        top: 2px;
+        left: 2px;
+        transition: 0.3s;
+    }
+
+.switch input:checked + .slider {
+    background: #3b82f6;
+}
+
+    .switch input:checked + .slider::before {
+        transform: translateX(20px);
+    }
+
+.scanner-btn {
+    margin-top: 10px;
+    width: 100%;
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 12px;
+}
+
+.theme-row {
+    display: flex;
+    gap: 10px;
+}
+
+.theme {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+    .theme.blue {
+        background: #3b82f6;
+    }
+
+    .theme.dark {
+        background: #1e293b;
+    }
+
+    .theme.light {
+        background: #e5e7eb;
+    }
+
+.save-btn {
+    width: 100%;
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 16px;
+    font-size: 16px;
+}
+
+.popup-bg {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.popup {
+    background: white;
+    padding: 20px;
+    border-radius: 16px;
+    width: 260px;
+    text-align: center;
+}
+
+.scanner-box {
+    background: #e0ecff;
+    height: 120px;
+    border-radius: 12px;
+    margin: 10px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+}
+
+.close-btn {
+    background: #ef4444;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 10px;
+}

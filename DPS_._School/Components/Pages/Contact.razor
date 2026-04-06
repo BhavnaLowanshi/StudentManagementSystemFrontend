@@ -1,0 +1,187 @@
+@page "/contact"
+@layout PublicLayout
+@inject NavigationManager Nav
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Contact Us - BrightStart Academy</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- HERO -->
+    <section class="contact-hero">
+        <h1>Contact Us</h1>
+        <p>We'd love to hear from you! Reach out with any questions or to schedule a visit.</p>
+    </section>
+
+    <!-- GET IN TOUCH -->
+    <section class="container">
+        <h2 class="section-title">Get in Touch</h2>
+
+        <div class="contact-grid">
+            <!-- LEFT INFO -->
+            <div class="contact-info">
+
+                <div class="info-card">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <div>
+                        <h4>Address</h4>
+                        <p>123 Education Street<br>Learning City, LC 12345<br>United States</p>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <i class="fa-solid fa-phone"></i>
+                    <div>
+                        <h4>Phone</h4>
+                        <p>
+                            Main: (555) 123-4567<br>
+                            Admissions: (555) 123-4568<br>
+                            Fax: (555) 123-4569
+                        </p>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <i class="fa-solid fa-envelope"></i>
+                    <div>
+                        <h4>Email</h4>
+                        <p>
+                            info@brightstart.edu<br>
+                            admissions@brightstart.edu<br>
+                            principal@brightstart.edu
+                        </p>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <i class="fa-solid fa-clock"></i>
+                    <div>
+                        <h4>Office Hours</h4>
+                        <p>
+                            Monday – Friday: 7:30 AM – 4:30 PM<br>
+                            Saturday: 9:00 AM – 1:00 PM<br>
+                            Sunday: Closed
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- RIGHT FORM -->
+            <div class="contact-form">
+                <h3>Send us a Message</h3>
+
+                <input type="text" placeholder="Your Name *">
+                <input type="email" placeholder="Email Address *">
+                <input type="text" placeholder="What is this regarding?">
+<textarea placeholder="Tell us more about your inquiry..."></textarea>
+
+                <button>
+                    <i class="fa-solid fa-paper-plane"></i> Send Message
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAP -->
+    <section class="map-section">
+        <div class="map-placeholder">
+            <i class="fa-solid fa-location-dot"></i>
+            <p>123 Education Street, Learning City, LC 12345</p>
+            <span>Interactive map would be embedded here</span>
+        </div>
+    </section>
+
+    <!-- FOLLOW -->
+    <section class="follow">
+        <h3>Follow Us</h3>
+        <div class="socials">
+            <i class="fa-brands fa-facebook-f"></i>
+            <i class="fa-brands fa-twitter"></i>
+            <i class="fa-brands fa-instagram"></i>
+            <i class="fa-brands fa-linkedin-in"></i>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+@*     <footer>
+        <div class="footer-grid">
+            <div>
+                <h4>BrightStart Academy</h4>
+                <p>Nurturing young minds for a brighter future through quality education and holistic development.</p>
+            </div>
+
+            <div>
+                <h4>Quick Links</h4>
+                <ul>
+                    <li>About Us</li>
+                    <li>Academics</li>
+                    <li>Admissions</li>
+                    <li>Contact</li>
+                </ul>
+            </div>
+
+            <div>
+                <h4>Contact</h4>
+                <p>
+                    123 Education Street<br>
+                    Learning City, LC 12345<br>
+                    Phone: (555) 123-4567<br>
+                    Email: info@brightstart.edu
+                </p>
+            </div>
+
+            <div>
+                <h4>School Hours</h4>
+                <p>
+                    Monday – Friday<br>
+                    8:00 AM – 3:00 PM<br><br>
+                    Office Hours:<br>
+                    7:30 AM – 4:30 PM
+                </p>
+            </div>
+        </div>
+
+        <div class="copyright">
+            © 2026 BrightStart Academy. All rights reserved.
+        </div>
+    </footer>
+
+ *@
+</body>
+</html>
+
+
+    <section class="cta-section">
+        <h2>Ready to Join Our School Family?</h2>
+
+        <p>
+            Applications for the next academic year are now open.
+            Give your child the gift of quality education.
+        </p>
+
+        <div class="cta-actions">
+            <button class="cta-btn primary">
+                Apply Now →
+            </button>
+
+            <button class="cta-btn outline">
+                Schedule a Visit
+            </button>
+        </div>
+    </section>
+
+@code {
+    void GoToLogin()
+    {
+        Nav.NavigateTo("/login");
+    }
+}
+

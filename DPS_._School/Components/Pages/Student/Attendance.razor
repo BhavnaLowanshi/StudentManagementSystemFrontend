@@ -22,7 +22,6 @@
             <tr>
                 <th>Date</th>
                 <th>Status</th>
-                @* <th>Status</th> *@
                 <th>Notes</th>
                 <th>Session</th>
                 <th>Action</th>
@@ -36,7 +35,6 @@
                     <td>@item.Date</td>
 
                     <td><span class="badge present">@item.Status1</span></td>
-                    @* <td><span class="badge present">@item.Status2</span></td> *@
 
                     <td>@item.Notes</td>
 
@@ -67,7 +65,6 @@
 
             <input placeholder="Date" @bind="Current.Date" />
             <input placeholder="Status 1" @bind="Current.Status1" />
-            @* <input placeholder="Status 2" @bind="Current.Status2" /> *@
             <input placeholder="Notes" @bind="Current.Notes" />
             <input placeholder="Session" @bind="Current.Session" />
 

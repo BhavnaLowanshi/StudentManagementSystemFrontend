@@ -1,12 +1,3 @@
-@* @page "/student/notes"
-@layout StudentLayout
-
-<link href="css/student/notes.css" rel="stylesheet" />
-
-<h1>Notes</h1>
-
-<div class="box">Notes Section</div> *@
-
 @page "/student/notes"
 @layout StudentLayout
 
@@ -18,7 +9,6 @@
 
     <div class="notes-grid">
 
-        <!-- LEFT NOTES LIST -->
         <div class="card notes-list">
             <h3>Organic Chemistry Notes</h3>
 
@@ -50,7 +40,6 @@
             </div>
         </div>
 
-        <!-- RIGHT NOTE PREVIEW -->
         <div class="card preview">
             <h3>Preview</h3>
             <div class="paper">
@@ -61,7 +50,6 @@
         </div>
     </div>
 
-    <!-- RECENT SCANS -->
     <div class="card recent">
         <h3>Recent Scans</h3>
         <div class="scan-grid">
@@ -72,7 +60,7 @@
     </div>
 </div>
 
-<!-- NEW NOTE POPUP -->
+
 @if (showNewNote)
 {
     <div class="popup-overlay" @onclick="ClosePopups">
@@ -85,7 +73,6 @@
     </div>
 }
 
-<!-- SCAN POPUP -->
 @if (showScan)
 {
     <div class="popup-overlay" @onclick="ClosePopups">

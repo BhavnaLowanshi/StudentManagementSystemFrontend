@@ -1,13 +1,3 @@
-@* @page "/student/settings"
-@layout StudentLayout
-
-<link href="css/student/settings.css" rel="stylesheet" />
-
-<h1>Settings</h1>
-
-<div class="box">Profile Settings</div> *@
-
-
 @page "/student/settings"
 @layout StudentLayout
 
@@ -15,7 +5,6 @@
 
     <h2 class="page-title">Settings</h2>
 
-    <!-- PROFILE SETTINGS -->
     <div class="card">
         <h3 class="section-title">Profile Settings</h3>
 
@@ -29,7 +18,6 @@
         <input class="input full" placeholder="Password" type="password" @bind="Profile.Password" />
     </div>
 
-    <!-- NOTIFICATIONS -->
     <div class="card">
         <h3 class="section-title">Notification Preferences</h3>
 
@@ -62,7 +50,6 @@
         </button>
     </div>
 
-    <!-- THEME -->
     <div class="card">
         <h3 class="section-title">Scanner Integration</h3>
 
@@ -79,7 +66,6 @@
 
 </div>
 
-<!-- SCANNER POPUP -->
 @if (ShowScanner)
 {
     <div class="popup-bg">

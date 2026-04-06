@@ -1,153 +1,3 @@
-@* @page "/student/timetable"
-@layout StudentLayout
-
-<link href="css/student/timetable.css" rel="stylesheet" />
-
-<h1>Timetable</h1>
-
-<div class="box">Class Timetable</div> *@
-
-
-@* @page "/student/timetable"
-@layout StudentLayout
-
-<h2 class="page-title">My Timetable</h2>
-
-<button class="add-btn" @onclick="OpenAddModal">+ Add Class</button> *@
-
-@* <div class="timetable">
-    <div class="day-column" @foreach="var day in Days">
-
-        <h4>@day</h4>
-
-        @foreach (var item in TimetableList.Where(x => x.Day == day))
-        {
-            <div class="class-card">
-                <strong>@item.Subject</strong>
-                <p>@item.Teacher</p>
-                <span>@item.Time</span>
-
-                <div class="actions">
-                    <button class="edit" @onclick="() => OpenEditModal(item)">Edit</button>
-                    <button class="delete" @onclick="() => DeleteClass(item)">Delete</button>
-                </div>
-            </div>
-        } *@
-@* 
-<div class="timetable">
-
-    @foreach (var day in Days)
-    {
-        <div class="day-column">
-            <h4>@day</h4>
-
-            @foreach (var item in TimetableList.Where(x => x.Day == day))
-            {
-                <div class="class-card">
-                    <strong>@item.Subject</strong>
-                    <p>@item.Teacher</p>
-                    <span>@item.Time</span>
-
-                    <div class="actions">
-                        <button class="edit" @onclick="() => OpenEditModal(item)">Edit</button>
-                        <button class="delete" @onclick="() => DeleteClass(item)">Delete</button>
-                    </div>
-                </div>
-            }
-        </div>
-    }
-
-</div> *@
-
-
-
-
-@* @if (ShowModal)
-{
-    <div class="modal-backdrop">
-        <div class="modal">
-            <h3>@(IsEdit ? "Edit Class" : "Add Class")</h3>
-
-            <input placeholder="Subject" @bind="Current.Subject" />
-            <input placeholder="Teacher" @bind="Current.Teacher" />
-            <input placeholder="Time" @bind="Current.Time" />
-            <select @bind="Current.Day">
-                @foreach (var d in Days)
-                {
-                    <option value="@d">@d</option>
-                }
-            </select>
-
-            <div class="modal-actions">
-                <button class="save" @onclick="SaveClass">Save</button>
-                <button class="cancel" @onclick="CloseModal">Cancel</button>
-            </div>
-        </div>
-    </div>
-}
-
-@code {
-
-    List<string> Days = new() { "Monday", "Tuesday", "Wednesday", "Thursday", "Friday" };
-
-    List<TimetableModel> TimetableList = new()
-    {
-        new TimetableModel { Day="Monday", Subject="Maths", Teacher="Room 101", Time="8:00 AM" },
-        new TimetableModel { Day="Tuesday", Subject="Hindi", Teacher="Prof. Smith", Time="10:00 AM" },
-        new TimetableModel { Day="Wednesday", Subject="Organic Chemistry", Teacher="Dr. Jones", Time="9:00 AM" },
-         new TimetableModel { Day="Thursday", Subject="Science", Teacher="Prof. Smith", Time="10:00 AM" },
-        new TimetableModel { Day="Friday", Subject="Physics II", Teacher="Dr. Chen", Time="11:00 AM" },
-         new TimetableModel { Day="Saturday", Subject="English", Teacher="Prof. Smith", Time="10:00 AM" },
-    };
-
-    TimetableModel Current = new();
-    bool ShowModal = false;
-    bool IsEdit = false;
-
-    void OpenAddModal()
-    {
-        Current = new TimetableModel();
-        IsEdit = false;
-        ShowModal = true;
-    }
-
-    void OpenEditModal(TimetableModel item)
-    {
-        Current = item;
-        IsEdit = true;
-        ShowModal = true;
-    }
-
-    void SaveClass()
-    {
-        if (!IsEdit)
-        {
-            TimetableList.Add(Current);
-        }
-        ShowModal = false;
-    }
-
-    void DeleteClass(TimetableModel item)
-    {
-        TimetableList.Remove(item);
-    }
-
-    void CloseModal()
-    {
-        ShowModal = false;
-    }
-
-    class TimetableModel
-    {
-        public string? Subject { get; set; }
-        public string? Teacher { get; set; }
-        public string? Time { get; set; }
-        public string? Day { get; set; }
-    }
-} *@
-
-
-
 @page "/student/timetable"
 @layout StudentLayout
 
@@ -155,7 +5,6 @@
 
     <h2 class="page-title">My Timetable</h2>
 
-    @* <button class="add-btn" @onclick="OpenAddModal">+ Add Class</button> *@
     <button type="button" class="add-btn" @onclick="OpenAddModal">
         
     </button>
@@ -183,9 +32,7 @@
                         <td>@item.Teacher</td>
                         <td>@item.Time</td>
                         <td>
-                            @* <button class="edit" @onclick="() => OpenEditModal(item)">Edit</button>
-                            <button class="delete" @onclick="() => DeleteClass(item)">Delete</button> *@
-
+                       
                             <button type="button" class="edit" @onclick="() => OpenEditModal(item)">Edit</button>
                             <button type="button" class="delete" @onclick="() => DeleteClass(item)">Delete</button>
 

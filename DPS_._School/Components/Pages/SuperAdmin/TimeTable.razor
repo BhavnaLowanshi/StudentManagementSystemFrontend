@@ -1,91 +1,11 @@
-@* @page "/SuperAdmin/timetable"
-@layout SuperAdminLayout
-
-<h2>TimeTable Page</h2>
-<p>Ye TimeTable ka content hoga.</p> *@
-
-
 @page "/superadmin/timetable"
 @layout SuperAdminLayout
 
 <h2 class="page-title">Class Time Table</h2>
 
-@* <div class="timetable-card">
+<div class="timetable-page">
 
-    <!-- Controls -->
-    <div class="top-bar">
-        <select>
-            <option>Class A101</option>
-            <option>Class A202</option>
-            <option>Class B303</option>
-        </select>
-
-        <select>
-            <option>Monday</option>
-            <option>Tuesday</option>
-            <option>Wednesday</option>
-            <option>Thursday</option>
-            <option>Friday</option>
-        </select>
-
-        <button class="add-btn">+ Add Period</button>
-    </div>
-
-    <!-- Timetable -->
-    <table class="timetable-table">
-        <thead>
-            <tr>
-                <th>Time</th>
-                <th>Subject</th>
-                <th>Teacher</th>
-                <th>Room</th>
-            </tr>
-        </thead>
-
-        <tbody>
-            <tr>
-                <td>09:00 - 10:00</td>
-                <td>Mathematics</td>
-                <td>Mr. Sharma</td>
-                <td>101</td>
-            </tr>
-
-            <tr>
-                <td>10:00 - 11:00</td>
-                <td>Physics</td>
-                <td>Ms. Verma</td>
-                <td>102</td>
-            </tr>
-
-            <tr>
-                <td>11:00 - 12:00</td>
-                <td>Chemistry</td>
-                <td>Mr. Singh</td>
-                <td>103</td>
-            </tr>
-
-            <tr class="break-row">
-                <td colspan="4">Lunch Break</td>
-            </tr>
-
-            <tr>
-                <td>01:00 - 02:00</td>
-                <td>Computer</td>
-                <td>Ms. Patel</td>
-                <td>Lab-1</td>
-            </tr>
-        </tbody>
-    </table>
-
-</div> *@
-
-
-            <div class="timetable-page">
-
-  <!-- PAGE TITLE -->
   <h2 class="page-title">MASTER TIMETABLE</h2>
-
-  <!-- FILTER BAR -->
   <div class="filter-bar">
     <select>
       <option>Class / Grade</option>
@@ -99,8 +19,6 @@
       <option>Filter by Teacher</option>
     </select>
   </div>
-
-  <!-- TIMETABLE GRID -->
   <div class="timetable-card">
     <table class="timetable">
       <thead>
@@ -149,13 +67,10 @@
     </table>
   </div>
 
-  <!-- ACTION BUTTONS -->
   <div class="action-bar">
     <button class="primary-btn">+ CREATE NEW TIMETABLE</button>
     <button class="secondary-btn">📷 SCAN TIMETABLE</button>
   </div>
-
-  <!-- RESOURCES -->
   <div class="resources">
     <h4>TIMETABLE RESOURCES</h4>
     <ul>
